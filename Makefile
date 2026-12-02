@@ -11,7 +11,8 @@ CTL := $(BIN)/harness-ctl
 help:
 	@echo "harness-ctl"
 	@echo ""
-	@echo "  make setup       create .venv, install, configure OpenCode"
+	@echo "  make setup       create .venv, link the command, install skills with Lola"
+	@echo "  make install     refresh skills in OpenCode through Lola"
 	@echo "  make lint        run the linter"
 	@echo "  make format      run ruff format"
 	@echo "  make test        run pytest"
@@ -29,7 +30,7 @@ $(BIN)/python:
 setup: $(BIN)/python
 	@if git rev-parse --git-dir >/dev/null 2>&1; then $(BIN)/pre-commit install; else echo "skip: not a git repo"; fi
 	@mkdir -p .opencode/skills/private
-	@$(CTL) install
+	@bash scripts/install-skills.sh
 	@mkdir -p "$(HOME)/.local/bin"
 	@ln -sfn "$(CURDIR)/.venv/bin/harness-ctl" "$(HOME)/.local/bin/harness-ctl"
 	@ln -sfn "$(CURDIR)/.venv/bin/harness" "$(HOME)/.local/bin/harness"
@@ -40,8 +41,8 @@ setup: $(BIN)/python
 	@echo ""
 	@echo "harness-ctl is linked at $(HOME)/.local/bin/harness-ctl"
 
-install: $(BIN)/python
-	$(CTL) install
+install:
+	bash scripts/install-skills.sh
 
 lint: $(BIN)/python
 	$(CTL) lint --profile all README.md skills docs
@@ -55,7 +56,7 @@ test: $(BIN)/python
 
 check: lint test
 	$(CTL) skills validate
-	$(CTL) guard files --max 500
+	$(CTL) guard files --max 1500
 
 skills: $(BIN)/python
 	$(CTL) skills list

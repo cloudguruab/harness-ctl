@@ -8,7 +8,7 @@ harness-ctl is a control repository for OpenCode. You clone it once. `make setup
 
 The model is not in this repo. A harness is everything around the model: files, skills, checks, and the command that runs them.
 
-A pack is not in this repo. A pack is a project you already have. You register its path. The project keeps its own history.
+A skill bundle is not copied by this repo. Lola installs a git checkout that has `plugin.json` and `skills/`.
 
 ## Terms
 
@@ -19,7 +19,7 @@ A pack is not in this repo. A pack is a project you already have. You register i
 | Agent | `lesson`. One primary agent. No subagents. |
 | Mode | `duck` or `scaffold`. One mode is active at a time. |
 | Skill | A folder with `SKILL.md`. The agent loads one skill for the task. |
-| Pack | A registered project directory outside this repo. |
+| Bundle | A git checkout Lola installs. It has `plugin.json` and `skills/`. |
 | Check | A command that fails when the change is not ready. |
 
 ## Gaps the harness closes
@@ -27,7 +27,7 @@ A pack is not in this repo. A pack is a project you already have. You register i
 | Gap | What closes it |
 |---|---|
 | No execution | `harness-ctl` and the Make targets |
-| No durable state | This checkout, the skills, and the local pack registry |
+| No durable state | This checkout, the skills, and the Lola module store |
 | No fresh knowledge | `skills/` and `docs/` |
 | No self-check | `harness-ctl lint`, `harness-ctl eval`, pytest, and CI |
 | No environment | `make setup`, the virtualenv, pre-commit, and `act` |
@@ -37,7 +37,7 @@ A pack is not in this repo. A pack is a project you already have. You register i
 - `.opencode/agents/lesson.md` is the agent prompt. Commit it. Do not treat it as the user manual.
 - `.opencode/commands/duck.md` and `.opencode/commands/scaffold.md` set the mode.
 - `skills/` holds the public skills. Git tracks them.
-- `src/harness/` holds the command, the linter, the evaluator, the guard, and the registries.
+- `src/harness/` holds the command, the linter, the evaluator, and the guard.
 - `docs/` holds the human documents.
 - `plugin.json` marks this checkout as a module that Lola can install.
 
@@ -97,22 +97,18 @@ Private skills use the same file shape. OpenCode reads them. They take precedenc
 
 Create a private skill with `harness-ctl skills new <name> --private`. Do not move it into `skills/`.
 
-`harness-ctl install` copies public skills, then pack skills, into `.opencode/skills/`. A core skill name wins. It leaves `private/` in place. It removes a generated skill that is no longer in `skills/` or in a pack.
+Lola copies public skills into `.opencode/skills/`. Private skills stay in `.opencode/skills/private/`. Read `docs/lola.md`.
 
-## Packs
+## Bundles
 
-A pack is a skill bundle in a git checkout. It has `plugin.json` and `skills/<name>/SKILL.md`. It is not an application.
+A bundle is a git checkout with `plugin.json` and `skills/<name>/SKILL.md`. It is not an application.
 
 ```bash
-harness-ctl packs add /path/to/skill-bundle
-harness-ctl packs list
-harness-ctl packs validate
-harness-ctl install
+lola mod add https://github.com/org/my-bundle.git
+lola install my-bundle -a opencode -f
 ```
 
-`add` stores a name and an absolute path in `.harness/packs.json`. Git ignores that file. It does not copy the bundle into this repo. `add` writes a missing `plugin.json` in that checkout and copies the pack skills into `.opencode/skills/`.
-
-A committed bundle can live at `packs/<name>/`. `packs list` marks it `local`. The core does not import pack code.
+Lola stores the checkout in its module store. This repo does not import bundle code. Read `docs/packs.md`.
 
 ## Core commands
 
@@ -124,8 +120,8 @@ A committed bundle can live at `packs/<name>/`. `packs list` marks it `local`. T
 | `harness-ctl guard size` | Fail when a pull request exceeds the line budget |
 | `harness-ctl guard mode` | Read or set `duck` or `scaffold` |
 | `harness-ctl skills` | List, validate, or create a skill |
-| `harness-ctl packs` | Register a skill-bundle git checkout |
-| `harness-ctl install` | Copy core skills and pack skills into `.opencode/skills/` |
+| `lola mod add` | Register a skill bundle from git |
+| `lola install` | Copy that bundle into an assistant |
 
 `harness` is the same command.
 
@@ -147,9 +143,9 @@ An error fails the command. A warning fails the command only with `--strict`.
 
 ## Packaging
 
-Lola can install the public skills into another project. harness-ctl does not import Lola.
+Lola installs the public skills. harness-ctl does not import Lola.
 
-Use `make setup` on a fresh clone of this repo. Use `lola install` only when another project needs the same public skills.
+Use `make setup` on a fresh clone of this repo. Use `lola install` when another project needs the same public skills.
 
 Do not generate `lesson` with Lola. The OpenCode target in Lola sets a generated agent to subagent mode. `lesson` is a primary agent. The committed file keeps that mode.
 
@@ -158,8 +154,7 @@ Do not generate `lesson` with Lola. The OpenCode target in Lola sets a generated
 - Fail closed on a missing secret. Do not ship a fallback secret.
 - Do not commit `.env`, tokens, or private keys.
 - Do not commit `.opencode/skills/private/`.
-- Do not commit `.harness/packs.json`.
-- Do not edit an applied migration in a project you registered.
+- Do not edit an applied migration in a project you work in.
 - Do not run a destructive or production command without an explicit approval.
 - Preserve the conventions of the project you are in.
 
@@ -173,17 +168,15 @@ skills/                        public skills
 src/harness/cli.py             command entry point
 src/harness/lint/              prose checks and rule data
 src/harness/eval/              rubric scoring and ranking
-src/harness/catalog/           skill discovery and packs
-packs/                         committed skill bundles
+src/harness/catalog/           skill discovery
 src/harness/guard/             line budgets and mode
-src/harness/install/           copy public skills into OpenCode
 docs/                          human documents
 ```
 
 ## Out of scope
 
-A later change must not fold these items into the pack registry.
+A later change must keep these items in their own projects.
 
 - Observability of sessions. Build that in its own project.
-- A kernel sandbox around the OpenCode process. Add it as a wrapper when that work starts. Do not store the policy inside a pack.
+- A kernel sandbox around the OpenCode process. Add it as a wrapper when that work starts. Keep that policy in the wrapper.
 - An image registry. Add one only when a step must publish images.

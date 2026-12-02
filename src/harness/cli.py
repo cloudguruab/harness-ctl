@@ -9,12 +9,10 @@ import sys
 from pathlib import Path
 
 from harness import __version__
-from harness.catalog import packs as pack_catalog
 from harness.catalog import skills as skill_catalog
 from harness.config import Settings
 from harness.errors import HarnessError
 from harness.guard import mode, size
-from harness.install.opencode import install
 from harness.lint import engine, findings, profiles
 from harness.log import configure
 from harness.text import iter_markdown
@@ -31,7 +29,7 @@ def repo_root() -> Path:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="harness-ctl",
-        description="Control OpenCode from a local checkout. Install skill packs. Lint and eval.",
+        description="Lint prose, score output, and guard a local OpenCode checkout.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -71,26 +69,6 @@ def build_parser() -> argparse.ArgumentParser:
     new_skill.add_argument("name")
     new_skill.add_argument("--private", action="store_true")
     new_skill.set_defaults(func=cmd_skills_new)
-
-    pack_parser = sub.add_parser("packs", help="register skill-bundle git checkouts")
-    pack_sub = pack_parser.add_subparsers(dest="action", required=True)
-    add_pack = pack_sub.add_parser("add", help="register a skill-bundle checkout")
-    add_pack.add_argument("path")
-    add_pack.add_argument("--name")
-    add_pack.set_defaults(func=cmd_packs_add)
-    pack_sub.add_parser("list", help="list local and registered packs").set_defaults(
-        func=cmd_packs_list
-    )
-    remove_pack = pack_sub.add_parser("remove", help="remove a registered pack")
-    remove_pack.add_argument("name")
-    remove_pack.set_defaults(func=cmd_packs_remove)
-    pack_sub.add_parser("validate", help="check that each pack is a skill bundle").set_defaults(
-        func=cmd_packs_validate
-    )
-
-    install_parser = sub.add_parser("install", help="copy skills into .opencode/skills")
-    install_parser.add_argument("--root", default=".")
-    install_parser.set_defaults(func=cmd_install)
 
     return parser
 
@@ -203,65 +181,6 @@ def cmd_skills_validate(args: argparse.Namespace) -> int:
 def cmd_skills_new(args: argparse.Namespace) -> int:
     path = skill_catalog.new_skill(repo_root(), args.name, private=args.private)
     print(f"created {path}")
-    return 0
-
-
-def cmd_packs_add(args: argparse.Namespace) -> int:
-    root = repo_root()
-    target = Path(args.path).expanduser().resolve()
-    missing_manifest = not (target / "plugin.json").is_file()
-    pack = pack_catalog.add(root, target, name=args.name)
-    if missing_manifest:
-        print(f"wrote {pack.path / 'plugin.json'}")
-    print(f"registered {pack.name} -> {pack.path}")
-    result = install(root)
-    print(f"installed {result.installed} skill(s) into {result.destination}")
-    if result.skipped:
-        print(f"skipped {result.skipped} entry(ies) without SKILL.md")
-    print("private skills were left untouched")
-    return 0
-
-
-def cmd_packs_list(args: argparse.Namespace) -> int:
-    found = pack_catalog.load(repo_root())
-    if not found:
-        print("no packs")
-        return 0
-    for pack in found:
-        print(f"{pack.name:24} {pack.source:12} {pack.path}")
-    return 0
-
-
-def cmd_packs_remove(args: argparse.Namespace) -> int:
-    root = repo_root()
-    if not pack_catalog.remove(root, args.name):
-        print(f"no pack named {args.name}")
-        return 1
-    print(f"removed {args.name}")
-    result = install(root)
-    print(f"installed {result.installed} skill(s) into {result.destination}")
-    print("private skills were left untouched")
-    return 0
-
-
-def cmd_packs_validate(args: argparse.Namespace) -> int:
-    root = repo_root()
-    errors = pack_catalog.validate(root)
-    if errors:
-        for error in errors:
-            print(error)
-        return 1
-    print(f"validated {len(pack_catalog.load(root))} pack(s)")
-    return 0
-
-
-def cmd_install(args: argparse.Namespace) -> int:
-    root = Path(args.root).resolve()
-    result = install(root)
-    print(f"installed {result.installed} skill(s) into {result.destination}")
-    if result.skipped:
-        print(f"skipped {result.skipped} entry(ies) without SKILL.md")
-    print("private skills were left untouched")
     return 0
 
 

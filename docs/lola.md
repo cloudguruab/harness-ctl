@@ -1,35 +1,34 @@
 # Lola
 
-Lola is the skills package manager. The package name is `lola-ai`. The command is `lola`.
+Lola installs skill bundles. The package name is `lola-ai`. The command is `lola`.
 
-harness-ctl does not import Lola. The two tools do different jobs.
+This repo does not import Lola. Lola needs Python 3.13. This repo stays on Python 3.11.
 
-| Tool | Job |
-|---|---|
-| `harness-ctl install` | Copy `skills/` into this checkout at `.opencode/skills/` |
-| `lola install` | Install this module into another assistant or another project |
+## What setup runs
 
-## Why this repo is a Lola module
+The module is `plugin.json` plus the `skills/` folder. `make setup` and `make install` run `scripts/install-skills.sh`.
 
-The root `plugin.json` and the `skills/` folder match the Agent Plugins layout. Lola can register this checkout and install its skills.
+The script registers this checkout, then installs its skills for OpenCode.
 
 ```bash
-lola mod add /path/to/harness-ctl
-lola install harness-ctl -a opencode
+lola mod add . --name harness-ctl
+lola install harness-ctl -a opencode -f .
 ```
 
-Run those commands from the project that needs the skills. You need a local Lola checkout or install. Lola requires Python 3.13 or newer. harness-ctl supports Python 3.11, so Lola stays a tool, not a library dependency.
+Install Lola before setup.
 
-## What Lola does not install
+```bash
+uv tool install lola-ai
+```
 
-The primary agent is `.opencode/agents/lesson.md`. Commit it. Do not generate it with Lola.
+## What stays in git
+
+`.opencode/agents/lesson.md` is the primary agent. Commit that file. Do not let Lola generate it.
 
 The OpenCode target in Lola sets every generated agent to `mode: subagent`. `lesson` is a primary agent. A generated copy loses that mode.
 
-`/duck` and `/scaffold` are committed commands for the same reason. Lola can install commands, but these two stay in the repo so a clone works before you run Lola.
+The duck command and the scaffold command stay in `.opencode/commands/`. A clone can run them before Lola runs.
 
-## When to use which command
+## After a skill edit
 
-- Use `make setup` on a fresh clone of this repo.
-- Use `harness-ctl install` when you change a public skill and want this checkout to see it.
-- Use `lola install` when another project needs the same public skills.
+Run `make install` in this checkout. The script refreshes the Lola copy and installs the skills again.

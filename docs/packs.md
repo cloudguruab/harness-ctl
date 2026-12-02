@@ -1,40 +1,24 @@
-# Packs
+# Skill bundles
 
-A pack is an optional skill bundle. It is a git checkout, not an application and not a template.
-
-## Bundle layout
+A bundle is a git checkout with this layout.
 
 ```text
-my-pack/
+my-bundle/
   plugin.json
   skills/
     one-skill/
       SKILL.md
 ```
 
-`plugin.json` needs a `name`. `skills/` needs at least one `SKILL.md`. The core does not import pack code.
+`plugin.json` needs a `name`. `skills/` needs one `SKILL.md`.
 
-## Register a checkout
-
-```bash
-harness-ctl packs add /path/to/my-pack
-harness-ctl packs list
-harness-ctl packs validate
-harness-ctl install
-```
-
-`add` stores a name and an absolute path in `.harness/packs.json`. Git ignores that file. It does not copy the bundle into this repo.
-
-`add` writes `plugin.json` in a checkout that has skills and no manifest. The `name` is `--name`, or the directory name. `add` leaves an existing manifest unchanged.
-
-`add` copies those skills into `.opencode/skills/`. Run `install` again after you edit a skill in the bundle. A core skill with the same name wins. `install` leaves `private/` in place. It removes a generated skill that is no longer in `skills/` or in a pack.
-
-A committed bundle can also live at `packs/<name>/` in this repo. `packs list` shows it as `local`. Do not register that name again.
-
-## Remove
+Lola adds the checkout and installs the skills. This repo does not copy them.
 
 ```bash
-harness-ctl packs remove my-pack
+lola mod add https://github.com/org/my-bundle.git
+lola install my-bundle -a opencode -f
 ```
 
-That removes a registered path only. It refreshes `.opencode/skills/` so those skills leave the generated folder. Delete a local `packs/<name>/` folder to remove a committed bundle. Run `install` after that delete.
+Run those commands from the project that needs the skills. Read `docs/lola.md` for this checkout.
+
+Remove a bundle with `lola mod rm my-bundle`.

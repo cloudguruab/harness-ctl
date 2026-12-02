@@ -1,4 +1,4 @@
-"""The harness: skills, packs, lint, eval, scaffold, and guard."""
+"""The harness: skills, lint, eval, and guard."""
 
 from __future__ import annotations
 

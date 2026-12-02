@@ -9,11 +9,12 @@ from typing import Any
 
 import yaml
 
+from harness import const
 from harness.errors import SkillError
 
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
-MAX_LINES = 500
+MAX_LINES = const.DEFAULT_MAX_FILE_LINES
 
 
 @dataclass(frozen=True)

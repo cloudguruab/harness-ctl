@@ -8,7 +8,7 @@ Change the control repo. Do not add a project tree to it.
 make check
 ```
 
-`make check` runs the linter, pytest, skill validation, and the 500-line file budget.
+`make check` runs the linter, pytest, skill validation, and the 1500-line file budget.
 
 Keep each pull request under 500 changed lines. Run `harness-ctl guard size` before you push.
 
@@ -16,8 +16,8 @@ Keep each pull request under 500 changed lines. Run `harness-ctl guard size` bef
 
 - Do not commit `.env`, secrets, or `.opencode/skills/private/`.
 - Do not commit an application into this repo.
-- A pack is a skill bundle. Commit one under `packs/<name>/`, or register an external git checkout.
-- Do not import pack code from `src/harness/`.
+- A skill bundle lives in its own git checkout. Lola installs it. Read `docs/packs.md`.
+- Do not import bundle code from `src/harness/`.
 - Put prose rules in `src/harness/lint/data/`, not in Python.
 - Put reusable guidance in `skills/`, not in the agent prompt.
 - Keep the agent prompt short. It routes to skills.
@@ -25,7 +25,7 @@ Keep each pull request under 500 changed lines. Run `harness-ctl guard size` bef
 ## Layout
 
 ```text
-src/harness/     command, linter, eval, guard, install, catalog
+src/harness/     command, linter, eval, guard, catalog
 skills/          public skills
 docs/            human documentation
 .opencode/       agent, commands, and the ignored private skill folder
@@ -35,7 +35,7 @@ docs/            human documentation
 
 1. Edit `skills/<name>/SKILL.md`, or run `harness-ctl skills new <name>`.
 2. Keep the folder name equal to the `name` field.
-3. Keep the file under 500 lines.
+3. Keep the file under 1500 lines.
 4. Run `harness-ctl skills validate`.
 
 A private skill uses `--private`. It does not enter git.

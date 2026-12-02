@@ -25,7 +25,3 @@ class GuardError(HarnessError):
 
 class SkillError(HarnessError):
     """A skill file is invalid."""
-
-
-class PackError(HarnessError):
-    """A pack manifest is invalid."""

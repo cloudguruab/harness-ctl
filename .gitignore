@@ -12,11 +12,11 @@ venv/
 htmlcov/
 
 # Generated OpenCode content.
-# `harness-ctl install` copies public skills here.
+# Lola copies public skills here.
 # Private skills live here and never enter git.
 .opencode/skills/
 
-# Local pack registry. A pack is a project you work in, not a file in this repo.
+# Local state.
 .harness/
 
 # Local CI state

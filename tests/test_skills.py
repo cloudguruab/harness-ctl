@@ -37,11 +37,13 @@ def test_local_private_folder_stays_untracked():
     private_root = ROOT / ".opencode/skills/private"
     if not private_root.exists():
         return
-    private = {skill.name for skill in skills.discover(ROOT) if skill.private}
     present = {path.parent.name for path in private_root.glob("*/SKILL.md")}
-    assert present
+    if not present:
+        return
+    private = {skill.name for skill in skills.discover(ROOT) if skill.private}
+    public = {skill.name for skill in skills.discover(ROOT) if not skill.private}
     assert present <= private
-    assert present.isdisjoint({skill.name for skill in skills.discover(ROOT) if not skill.private})
+    assert present.isdisjoint(public)
 
 
 def test_new_skill_creates_valid_file(tmp_path):

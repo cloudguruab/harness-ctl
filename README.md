@@ -7,6 +7,7 @@ This repo controls the agent. It does not hold the projects you build.
 ## Start
 
 ```bash
+uv tool install lola-ai
 git clone https://github.com/cloudguruab/harness-ctl.git
 cd harness-ctl
 make setup
@@ -47,20 +48,21 @@ A build turn ends with `Changed`, `Checked`, `Open`, and `Next`.
 make check                              # lint, test, and validate skills
 harness-ctl lint README.md              # check prose
 harness-ctl eval --input scores.json    # score and rank output
-harness-ctl packs add /path/to/skill-bundle
 harness-ctl skills list                 # list public and private skills
 ```
 
 `harness` is an alias for `harness-ctl`.
 
-## Packs
+## Skill bundles
 
-A pack is a skill bundle in a git checkout. `packs add` writes `plugin.json` when that file is missing, then copies the bundle skills into `.opencode/skills/`.
+Lola installs a skill bundle from git. This repo does not copy bundles.
 
 ```bash
-harness-ctl packs add /path/to/skill-bundle
-harness-ctl install
+lola mod add https://github.com/org/my-bundle.git
+lola install my-bundle -a opencode -f
 ```
+
+Read `docs/lola.md` and `docs/packs.md`.
 
 ## Skills
 

@@ -1,7 +1,7 @@
-"""Catalog of skills and packs."""
+"""Catalog of skills."""
 
 from __future__ import annotations
 
-from harness.catalog import packs, skills
+from harness.catalog import skills
 
-__all__ = ["packs", "skills"]
+__all__ = ["skills"]

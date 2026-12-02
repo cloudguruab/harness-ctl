@@ -7,7 +7,7 @@ The model is not part of this repo. The repo closes the gaps a model cannot clos
 | Gap | What closes it |
 |---|---|
 | No execution | the `harness-ctl` command and Make targets |
-| No durable state | files in this checkout, skills, and packs |
+| No durable state | files in this checkout, skills, and the Lola module store |
 | No fresh knowledge | `skills/` and `docs/` |
 | No self-check | `harness-ctl lint`, `harness-ctl eval`, pytest, and CI |
 | No environment | `make setup`, the virtualenv, pre-commit, and `act` |
@@ -18,7 +18,7 @@ The model is not part of this repo. The repo closes the gaps a model cannot clos
 - Eleven public skills.
 - A linter. Simplified Technical English checks and AI-writing checks are core behavior, not a separate product.
 - A rubric evaluator.
-- Optional skill-bundle packs. A committed pack lives under `packs/`.
+- Skill bundles. Lola installs them from git. Read `docs/packs.md`.
 
 ## What is not in the repo
 

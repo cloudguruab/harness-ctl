@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "harness-ctl"
 version = "0.1.0"
-description = "Local control repo for OpenCode: skills, lint, eval, and a pack registry."
+description = "Local control repo for OpenCode: skills, lint, and eval."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]

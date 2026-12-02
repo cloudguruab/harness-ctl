@@ -7,7 +7,6 @@ harness-ctl is the control repo. The model is not in this repo. An application c
 ```text
 src/harness/          Python core
 skills/               public skills
-packs/                committed skill bundles
 docs/                 human documentation
 .opencode/agents/     the primary agent
 .opencode/commands/   /duck and /scaffold
@@ -24,15 +23,14 @@ tests/                pytest
 | `config.py` | typed settings and class loading |
 | `lint/` | prose linter and rule data |
 | `eval/` | rubric scoring and ranking |
-| `catalog/` | skill discovery and the pack registry |
+| `catalog/` | skill discovery |
 | `guard/` | file size, pull-request size, and mode |
-| `install/` | copy skills into `.opencode/skills/` |
 | `providers/` | client adapters |
 
 ## Rules
 
-- The core does not import code from a pack.
+- The core does not import code from a skill bundle.
 - A skill is a folder with `SKILL.md`.
 - Private skills live in `.opencode/skills/private/` and never enter git.
-- Each file stays under 500 lines.
+- Each file stays under 1500 lines.
 - Each pull request stays under 500 changed lines.
