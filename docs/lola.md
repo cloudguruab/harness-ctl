@@ -6,13 +6,13 @@ This repo does not import Lola. Lola needs Python 3.13. This repo stays on Pytho
 
 ## What setup runs
 
-The module is `plugin.json` plus the `skills/` folder. `make setup` and `make install` run `scripts/install-skills.sh`.
+The module is `plugin.json`, the `skills/` folder, and the command files. `make setup` and `make install` run `scripts/install-skills.sh`.
 
-The script registers this checkout, then installs its skills for OpenCode.
+The script registers this checkout, then installs its skills and commands for OpenCode.
 
 ```bash
 lola mod add . --name harness-ctl
-lola install harness-ctl -a opencode -f .
+lola install harness-ctl -a opencode -f . --post-install scripts/install-lesson.sh
 ```
 
 Install Lola before setup.
@@ -21,13 +21,15 @@ Install Lola before setup.
 uv tool install lola-ai
 ```
 
-## What stays in git
+## Commands and the agent
 
-`.opencode/agents/lesson.md` is the primary agent. Commit that file. Do not let Lola generate it.
+The duck command and the scaffold command live in `dev.getlola/commands/`. Lola copies those files into `.opencode/commands/`.
 
-The OpenCode target in Lola sets every generated agent to `mode: subagent`. `lesson` is a primary agent. A generated copy loses that mode.
+`lesson` stays a primary agent. Lola marks a generated agent as a subagent. `scripts/install-lesson.sh` copies `dev.getlola/agents/lesson.md` after install.
 
-The duck command and the scaffold command stay in `.opencode/commands/`. A clone can run them before Lola runs.
+```bash
+lola install harness-ctl -a opencode -f . --post-install scripts/install-lesson.sh
+```
 
 ## After a skill edit
 

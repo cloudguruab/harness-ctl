@@ -9,5 +9,10 @@
   "homepage": "https://github.com/cloudguruab/harness-ctl",
   "repository": "https://github.com/cloudguruab/harness-ctl",
   "license": "Apache-2.0",
-  "keywords": ["opencode", "agent", "harness", "skills"]
+  "keywords": ["opencode", "agent", "harness", "skills"],
+  "extensions": {
+    "dev.getlola": {
+      "commands": "./dev.getlola/commands"
+    }
+  }
 }

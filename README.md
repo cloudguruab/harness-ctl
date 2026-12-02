@@ -111,7 +111,7 @@ make clean
 uv tool install lola-ai
 lola mod add . --name harness-ctl
 lola mod update harness-ctl
-lola install harness-ctl -a opencode -f .
+lola install harness-ctl -a opencode -f . --post-install scripts/install-lesson.sh
 lola mod add GIT_URL
 lola install NAME -a opencode -f
 lola mod rm NAME
@@ -147,11 +147,11 @@ lola install harness-ctl -a ASSISTANT -s SCOPE
 | `user` | `~/.config/opencode/skills/<name>/SKILL.md` |
 
 ```bash
-lola install harness-ctl -a opencode -s project
-lola install harness-ctl -a opencode -s user
+lola install harness-ctl -a opencode -s project --post-install scripts/install-lesson.sh
+lola install harness-ctl -a opencode -s user --post-install scripts/install-lesson.sh
 ```
 
-The checkout command is `lola install harness-ctl -a opencode -f .`. Use `-f` to overwrite. The final `.` is the directory of this project.
+The checkout command is `lola install harness-ctl -a opencode -f . --post-install scripts/install-lesson.sh`. Use `-f` to overwrite. The final `.` is the directory of this project. `--post-install` copies the primary agent.
 
 ## Skills
 

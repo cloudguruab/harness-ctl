@@ -34,8 +34,8 @@ A skill bundle is not copied by this repo. Lola installs a git checkout that has
 
 ## What ships
 
-- `.opencode/agents/lesson.md` is the agent prompt. Commit it. Do not treat it as the user manual.
-- `.opencode/commands/duck.md` and `.opencode/commands/scaffold.md` set the mode.
+- The agent prompt is `dev.getlola/agents/lesson.md`. The install script copies it into `.opencode/agents/`.
+- The mode commands live in `dev.getlola/commands/`. Lola copies them into `.opencode/commands/`.
 - `skills/` holds the public skills. Git tracks them.
 - `src/harness/` holds the command, the linter, the evaluator, and the guard.
 - `docs/` holds the human documents.
