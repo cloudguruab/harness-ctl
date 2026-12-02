@@ -121,6 +121,40 @@ lola mod rm NAME
 
 The first four Lola commands belong to this checkout. `make setup` runs them, and so does `make install`. Use the last three for a bundle in another git checkout. Read `docs/lola.md` and `docs/packs.md`.
 
+### Install target
+
+Register the module before you install it. This command selects the assistant and the destination:
+
+```bash
+lola install harness-ctl -a ASSISTANT -s SCOPE
+```
+
+`-a` names the assistant.
+
+| Assistant |
+|---|
+| `opencode` |
+| `cursor` |
+| `claude-code` |
+| `copilot-cli` |
+| `copilot-vscode` |
+| `gemini-cli` |
+| `openclaw` |
+
+`-s` names the destination. `project` is the default. It writes the skill files into the current directory. `user` writes them into the home configuration directory for that assistant. A user install accepts no project path.
+
+| Scope | OpenCode path |
+|---|---|
+| `project` | `.opencode/skills/<name>/SKILL.md` in the current directory |
+| `user` | `~/.config/opencode/skills/<name>/SKILL.md` |
+
+```bash
+lola install harness-ctl -a opencode -s project
+lola install harness-ctl -a opencode -s user
+```
+
+The checkout command is `lola install harness-ctl -a opencode -f .`. Use `-f` to overwrite. The final `.` is the directory of this project.
+
 ## Skills
 
 Public skills live in `skills/`. Git tracks them. The list is in `skills/README.md`.
