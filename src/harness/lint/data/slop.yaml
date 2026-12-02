@@ -1,0 +1,119 @@
+name: slop
+description: Checks for predictable AI writing patterns, derived from stop-slop.
+rules:
+  - id: slop.filler-phrase
+    type: phrase
+    severity: warning
+    message: 'Cut the filler phrase "{term}".'
+    terms:
+      - here's the thing
+      - let that sink in
+      - the uncomfortable truth
+      - it turns out
+      - at the end of the day
+      - when it comes to
+      - this matters because
+      - let me be clear
+      - full stop
+      - needless to say
+      - it is important to note
+      - in conclusion
+      - simply put
+      - in today's
+      - delve
+      - tapestry
+      - realm
+      - pivotal
+      - seamless
+      - furthermore
+      - moreover
+      - arguably
+      - ultimately
+
+  - id: slop.adverb
+    type: regex
+    severity: warning
+    message: "Cut the adverb or make the verb stronger."
+    pattern: "\\b\\w+ly\\b"
+    allow:
+      - ally
+      - anomaly
+      - apply
+      - assembly
+      - bully
+      - comply
+      - costly
+      - daily
+      - early
+      - elderly
+      - family
+      - fly
+      - friendly
+      - holy
+      - imply
+      - italy
+      - jolly
+      - july
+      - likely
+      - lonely
+      - lovely
+      - monopoly
+      - monthly
+      - multiply
+      - only
+      - orderly
+      - ply
+      - rally
+      - rely
+      - reply
+      - silly
+      - supply
+      - tally
+      - timely
+      - ugly
+      - unlikely
+      - weekly
+      - yearly
+
+  - id: slop.em-dash
+    type: chars
+    severity: warning
+    message: "Replace the em dash with a period or a comma."
+    chars:
+      - "—"
+
+  - id: slop.binary-contrast
+    type: regex
+    severity: warning
+    message: "State the point directly. Do not use a not-X-but-Y contrast."
+    pattern: "\\bnot\\b[^.!?]{1,80}\\bbut\\b"
+
+  - id: slop.wh-opener
+    type: sentence_start
+    severity: warning
+    message: 'Do not open a sentence with "{word}". State the point.'
+    terms:
+      - what
+      - why
+      - how
+      - when
+      - where
+      - who
+      - which
+
+  - id: slop.vague-declarative
+    type: phrase
+    severity: warning
+    message: 'Name the specific thing. Avoid "{term}".'
+    terms:
+      - the implications are
+      - the reasons are
+      - the stakes are
+      - this changes everything
+      - the real unlock
+      - the key takeaway
+
+  - id: slop.triple
+    type: triple
+    severity: warning
+    message: "Three sentences have the same length. Vary the rhythm."

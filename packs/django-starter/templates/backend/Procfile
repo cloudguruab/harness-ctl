@@ -1,0 +1,2 @@
+web: ./scripts/entrypoint.sh
+release: python manage.py migrate

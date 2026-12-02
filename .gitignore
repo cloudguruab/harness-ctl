@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated OpenCode content
+# Public skills are materialized by `harness install`.
+# Private skills live here and never enter git.
+.opencode/skills/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Packs
+packs/containerized-devstack/vendor/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "harness",
+  "version": "0.1.0",
+  "description": "A learning-oriented OpenCode harness with skills, packs, lint, eval, and scaffolding.",
+  "author": {
+    "name": "Adrian Brown"
+  },
+  "homepage": "https://github.com/cloudguruab/harness",
+  "repository": "https://github.com/cloudguruab/harness",
+  "license": "Apache-2.0",
+  "keywords": ["opencode", "agent", "harness", "skills", "ste100", "django"]
+}

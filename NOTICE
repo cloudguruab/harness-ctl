@@ -1,0 +1,30 @@
+harness
+Copyright 2026 Adrian Brown
+
+This product includes software and documentation derived from the
+following projects. Full license texts are in THIRD_PARTY_NOTICES.md.
+
+modsysML
+  Copyright the modsysML authors
+  Apache License 2.0
+  https://github.com/cloudguruab/modsysML
+
+doc-linter
+  Copyright the doc-linter authors
+  Apache License 2.0
+  https://github.com/cloudguruab/doc-linter
+
+stop-slop
+  Copyright Hardik Pandya
+  MIT License
+  https://github.com/hardikpandya/stop-slop
+
+django-tmp
+  Copyright Adrian Brown
+  Apache License 2.0
+  https://github.com/cloudguruab/django-tmp
+
+lola
+  Copyright the lola authors
+  Apache License 2.0
+  https://github.com/cloudguruab/lola

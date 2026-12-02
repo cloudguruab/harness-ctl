@@ -1,0 +1,82 @@
+name: ste
+description: Simplified Technical English checks for unambiguous prose.
+rules:
+  - id: ste.banned-word
+    type: phrase
+    severity: error
+    message: 'Replace "{term}" with a simpler word.'
+    terms:
+      - utilize
+      - utilizes
+      - utilized
+      - utilizing
+      - leverage
+      - leverages
+      - leveraged
+      - leveraging
+      - facilitate
+      - facilitates
+      - facilitated
+      - commence
+      - commences
+      - commenced
+      - prior to
+      - in order to
+      - a number of
+      - as well as
+      - and/or
+      - aforementioned
+      - herein
+      - heretofore
+      - via
+      - e.g.
+      - i.e.
+      - etc.
+
+  - id: ste.contraction
+    type: regex
+    severity: error
+    message: "Write the full words. Do not use contractions."
+    pattern: "\\b(?:\\w+(?:'|’)t|\\w+(?:'|’)re|\\w+(?:'|’)ve|\\w+(?:'|’)ll|\\w+(?:'|’)d)\\b"
+
+  - id: ste.ambiguous-modal
+    type: phrase
+    severity: warning
+    message: 'Replace "{term}" with a clear requirement or permission.'
+    terms:
+      - should
+      - may
+      - might
+      - could
+      - would
+
+  - id: ste.sentence-length
+    type: sentence_length
+    severity: warning
+    message: "Sentence has {count} words. Keep it at or below {max}."
+    max: 25
+
+  - id: ste.paragraph-length
+    type: paragraph_sentences
+    severity: warning
+    message: "Paragraph has {count} sentences. Keep it at or below {max}."
+    max: 6
+
+  - id: ste.passive-voice
+    type: passive
+    severity: warning
+    message: "Use active voice. Name the actor."
+
+  - id: ste.dangling-conjunction
+    type: paragraph_start
+    severity: warning
+    message: 'Do not start a paragraph with "{word}". Connect it to the previous idea.'
+    terms:
+      - and
+      - but
+      - or
+      - so
+      - yet
+      - because
+      - however
+      - therefore

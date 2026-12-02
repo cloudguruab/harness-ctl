@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Local state
+db.sqlite3
+staticfiles/
+media/
+.env
+.env.*
+
+# OS
+.DS_Store
