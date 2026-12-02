@@ -42,38 +42,90 @@ The agent runs these stages in order.
 
 A build turn ends with `Changed`, `Checked`, `Open`, and `Next`.
 
-## Everyday commands
-
-```bash
-make check                              # lint, test, and validate skills
-harness-ctl lint README.md              # check prose
-harness-ctl eval --input scores.json    # score and rank output
-harness-ctl skills list                 # list public and private skills
-```
+## Commands
 
 `harness` is an alias for `harness-ctl`.
 
-## Skill bundles
-
-Lola installs a skill bundle from git. This repo does not copy bundles.
+### harness-ctl
 
 ```bash
-lola mod add https://github.com/org/my-bundle.git
-lola install my-bundle -a opencode -f
+harness-ctl --version
+harness-ctl lint [PATH ...] [--profile ste|slop|all] [--strict] [--format text|json] [--changed]
+harness-ctl eval --input FILE
+harness-ctl guard files [--root DIR] [--max N]
+harness-ctl guard size [--base REF] [--max N]
+harness-ctl guard mode [duck|scaffold] [--check]
+harness-ctl skills list
+harness-ctl skills validate
+harness-ctl skills new NAME [--private]
 ```
 
-Read `docs/lola.md` and `docs/packs.md`.
+`lint` reads Markdown. The default profile is `all`. `--strict` fails on a warning. `--changed` reads files that git shows as new or edited. `--format json` prints the findings as JSON.
+
+`eval` grades a JSON file you write. Read `docs/lint.md` for the file shape.
+
+`guard files` defaults to 1500 lines. `guard size` defaults to 500 changed lines against `origin/main`. `guard mode` with no value prints the current mode. `--check` prints `duck` or `scaffold`.
+
+`skills new` writes a public skill. `--private` writes under `.opencode/skills/private/`.
+
+### Make
+
+```bash
+make help
+make setup
+make install
+make lint
+make format
+make test
+make check
+make skills
+make private
+make act
+make clean
+```
+
+| Command | What it does |
+|---|---|
+| `make help` | Print this list |
+| `make setup` | Create `.venv`, install pre-commit, link the command, install skills with Lola |
+| `make install` | Refresh this checkout in Lola and copy skills into OpenCode |
+| `make lint` | Lint `README.md`, `skills/`, and `docs/` |
+| `make format` | Format and fix Python with Ruff |
+| `make test` | Run pytest |
+| `make check` | Lint, test, validate skills, and check the 1500-line file budget |
+| `make skills` | List public and private skills |
+| `make private` | Create `.opencode/skills/private/` and list the skills there |
+| `make act` | Run the GitHub Actions workflow on this machine |
+| `make clean` | Remove build and cache files |
+
+### OpenCode
+
+```bash
+/duck [TASK]
+/scaffold [TASK]
+```
+
+`/duck` is read-only. `/scaffold` edits and runs checks. Each command sets the mode with `harness-ctl guard mode` before the task.
+
+### Lola
+
+```bash
+uv tool install lola-ai
+lola mod add . --name harness-ctl
+lola mod update harness-ctl
+lola install harness-ctl -a opencode -f .
+lola mod add GIT_URL
+lola install NAME -a opencode -f
+lola mod rm NAME
+```
+
+The first four Lola commands belong to this checkout. `make setup` runs them, and so does `make install`. Use the last three for a bundle in another git checkout. Read `docs/lola.md` and `docs/packs.md`.
 
 ## Skills
 
 Public skills live in `skills/`. Git tracks them. The list is in `skills/README.md`.
 
 Private skills live in `.opencode/skills/private/`. Git ignores that folder, and OpenCode still reads it.
-
-```bash
-make private
-harness-ctl skills new my-skill --private
-```
 
 Use a private skill for a local convention. Do not copy it into `skills/`.
 
