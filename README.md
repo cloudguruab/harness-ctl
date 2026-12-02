@@ -1,5 +1,4 @@
 # harness-ctl
-
 harness-ctl is a skills template for sandboxed coding agents. It holds the agent, skills, and checks.
 
 ## Getting started
@@ -49,6 +48,9 @@ The agent runs these stages in order.
 6. Record. State what changed, what passed, and what is still open.
 
 A build turn ends with `Changed`, `Checked`, `Open`, and `Next`.
+
+<img width="900" height="592" alt="Screenshot 2026-12-02 at 6 01 57 PM" src="https://github.com/user-attachments/assets/69649cf8-7690-4238-82e4-f4dfb2f2fd12" />
+
 
 ## Commands
 
