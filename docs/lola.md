@@ -12,7 +12,7 @@ The script registers this checkout, then installs its skills and commands for Op
 
 ```bash
 lola mod add . --name harness-ctl
-lola install harness-ctl -a opencode -f . --post-install scripts/install-lesson.sh
+lola install harness-ctl -a opencode -f . --post-install scripts/install-agent.sh
 ```
 
 Install Lola before setup.
@@ -25,10 +25,10 @@ uv tool install lola-ai
 
 The duck command and the scaffold command live in `dev.getlola/commands/`. Lola copies those files into `.opencode/commands/`.
 
-`lesson` stays a primary agent. Lola marks a generated agent as a subagent. `scripts/install-lesson.sh` copies `dev.getlola/agents/lesson.md` after install.
+`harness-ctl` stays a primary agent. Lola marks a generated agent as a subagent. `scripts/install-agent.sh` copies `dev.getlola/agents/harness-ctl.md` after install.
 
 ```bash
-lola install harness-ctl -a opencode -f . --post-install scripts/install-lesson.sh
+lola install harness-ctl -a opencode -f . --post-install scripts/install-agent.sh
 ```
 
 ## After a skill edit

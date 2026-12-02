@@ -4,7 +4,7 @@ This document is the design of harness-ctl.
 
 ## Purpose
 
-harness-ctl is a skills template for sandboxed coding agents. It holds the agent, skills, and checks. You clone it once. `make setup` installs the command, the skills, and the `lesson` agent.
+harness-ctl is a skills template for sandboxed coding agents. It holds the agent, skills, and checks. You clone it once. `make setup` installs the command, the skills, and the `harness-ctl` agent.
 
 The model is not in this repo. A harness is everything around the model: files, skills, checks, and the command that runs them.
 
@@ -16,7 +16,7 @@ A skill bundle is not copied by this repo. Lola installs a git checkout that has
 |---|---|
 | Model | The language model. It returns text. It does not read your disk by itself. |
 | Harness | The files and commands around the model. |
-| Agent | `lesson`. One primary agent. No subagents. |
+| Agent | `harness-ctl`. One primary agent. No subagents. |
 | Mode | `duck` or `scaffold`. One mode is active at a time. |
 | Skill | A folder with `SKILL.md`. The agent loads one skill for the task. |
 | Bundle | A git checkout Lola installs. It has `plugin.json` and `skills/`. |
@@ -34,7 +34,7 @@ A skill bundle is not copied by this repo. Lola installs a git checkout that has
 
 ## What ships
 
-- The agent prompt is `dev.getlola/agents/lesson.md`. The install script copies it into `.opencode/agents/`.
+- The agent prompt is `dev.getlola/agents/harness-ctl.md`. The install script copies it into `.opencode/agents/`.
 - The mode commands live in `dev.getlola/commands/`. Lola copies them into `.opencode/commands/`.
 - `skills/` holds the public skills. Git tracks them.
 - `src/harness/` holds the command, the linter, the evaluator, and the guard.
@@ -125,7 +125,7 @@ Lola installs the skills. harness-ctl does not import Lola.
 
 Use `make setup` on a fresh clone of this repo. Use `lola install` when another project needs the same skills.
 
-Do not generate `lesson` with Lola. The OpenCode target in Lola sets a generated agent to subagent mode. `lesson` is a primary agent. The committed file keeps that mode.
+Do not generate the `harness-ctl` agent with Lola. The OpenCode target in Lola sets a generated agent to subagent mode. `harness-ctl` is a primary agent. The committed file keeps that mode.
 
 ## Trust
 

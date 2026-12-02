@@ -18,4 +18,4 @@ else
   lola mod add . --name harness-ctl
 fi
 
-lola install harness-ctl -a opencode -f . --post-install scripts/install-lesson.sh
+lola install harness-ctl -a opencode -f . --post-install scripts/install-agent.sh

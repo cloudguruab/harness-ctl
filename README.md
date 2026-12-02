@@ -2,9 +2,9 @@
 
 harness-ctl is a skills template for sandboxed coding agents. It holds the agent, skills, and checks.
 
-Clone this repo. Run one command. OpenCode then has the `lesson` agent.
+## Getting started
 
-## Start
+Install Lola, clone this repo, and run setup.
 
 ```bash
 uv tool install lola-ai
@@ -16,9 +16,17 @@ opencode
 
 `make setup` links `harness-ctl` into `~/.local/bin`. Open a new terminal if that directory was not already on your `PATH`.
 
+In OpenCode, select the `harness-ctl` agent. The `/duck` command reads the repo and traces the problem. The `/scaffold` command edits files and runs the project checks.
+
+From another project, install the module that `make setup` registered:
+
+```bash
+lola install harness-ctl -a opencode -f . --post-install scripts/install-agent.sh
+```
+
 ## Modes
 
-Use a command to set the mode. The same modes work inside the `lesson` agent.
+Use a command to set the mode. The same modes work inside the `harness-ctl` agent.
 
 | Command | Mode | What you get |
 |---|---|---|
@@ -111,7 +119,7 @@ make clean
 uv tool install lola-ai
 lola mod add . --name harness-ctl
 lola mod update harness-ctl
-lola install harness-ctl -a opencode -f . --post-install scripts/install-lesson.sh
+lola install harness-ctl -a opencode -f . --post-install scripts/install-agent.sh
 lola mod add GIT_URL
 lola install NAME -a opencode -f
 lola mod rm NAME
@@ -147,11 +155,11 @@ lola install harness-ctl -a ASSISTANT -s SCOPE
 | `user` | `~/.config/opencode/skills/<name>/SKILL.md` |
 
 ```bash
-lola install harness-ctl -a opencode -s project --post-install scripts/install-lesson.sh
-lola install harness-ctl -a opencode -s user --post-install scripts/install-lesson.sh
+lola install harness-ctl -a opencode -s project --post-install scripts/install-agent.sh
+lola install harness-ctl -a opencode -s user --post-install scripts/install-agent.sh
 ```
 
-The checkout command is `lola install harness-ctl -a opencode -f . --post-install scripts/install-lesson.sh`. Use `-f` to overwrite. The final `.` is the directory of this project. `--post-install` copies the primary agent.
+The checkout command is `lola install harness-ctl -a opencode -f . --post-install scripts/install-agent.sh`. Use `-f` to overwrite. The final `.` is the directory of this project. `--post-install` copies the primary agent.
 
 ## Skills
 

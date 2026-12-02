@@ -1,2 +1,2 @@
 hooks:
-  post-install: scripts/install-lesson.sh
+  post-install: scripts/install-agent.sh

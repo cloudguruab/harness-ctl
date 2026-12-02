@@ -7,7 +7,7 @@ if [[ "${LOLA_ASSISTANT:-}" != "opencode" ]]; then
 fi
 
 module_path="${LOLA_MODULE_PATH:?LOLA_MODULE_PATH is required}"
-source="${module_path}/dev.getlola/agents/lesson.md"
+source="${module_path}/dev.getlola/agents/harness-ctl.md"
 
 if [[ "${LOLA_SCOPE:-project}" == "user" ]]; then
   config_home="${XDG_CONFIG_HOME:-${HOME}/.config}"
@@ -18,4 +18,5 @@ else
 fi
 
 mkdir -p "${dest_dir}"
-cp "${source}" "${dest_dir}/lesson.md"
+rm -f "${dest_dir}/lesson.md"
+cp "${source}" "${dest_dir}/harness-ctl.md"
