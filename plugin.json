@@ -12,7 +12,7 @@
   "keywords": ["opencode", "agent", "harness", "skills"],
   "extensions": {
     "dev.getlola": {
-      "commands": "./dev.getlola/commands"
+      "commands": "./commands"
     }
   }
 }

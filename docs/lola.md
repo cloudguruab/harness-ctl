@@ -23,7 +23,7 @@ uv tool install lola-ai
 
 ## Commands and the agent
 
-The duck command and the scaffold command live in `dev.getlola/commands/`. Lola copies those files into `.opencode/commands/`.
+The duck command and the scaffold command live in `commands/`. Lola copies those files into `.opencode/commands/`.
 
 `harness-ctl` stays a primary agent. Lola marks a generated agent as a subagent. `scripts/install-agent.sh` copies `dev.getlola/agents/harness-ctl.md` after install.
 

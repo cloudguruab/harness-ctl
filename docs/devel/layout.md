@@ -10,7 +10,7 @@ skills/               public skills
 docs/                 human documentation
 plugin.json           module manifest for Lola
 scripts/              setup and local CI helpers
-dev.getlola/commands/ /duck and /scaffold source
+commands/             /duck and /scaffold source
 dev.getlola/agents/   primary agent source
 .opencode/agents/     installed primary agent
 .opencode/commands/   installed /duck and /scaffold
