@@ -1,3 +1,6 @@
+
+<img width="1435" height="251" alt="Screenshot 2026-12-02 at 6 50 08 PM" src="https://github.com/user-attachments/assets/f6ccc161-2b79-4b50-b4f8-17c558120922" />
+
 # harness-ctl
 harness-ctl is a skills template for sandboxed coding agents. It holds the agent, skills, and checks.
 
