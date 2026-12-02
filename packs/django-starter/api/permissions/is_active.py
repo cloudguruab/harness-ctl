@@ -10,8 +10,7 @@ class IsActive(IsAuthenticated):
     """Allow access only to authenticated and active users."""
 
     message = _(
-        "You do not have permission to perform this action because your account "
-        "is disabled."
+        "You do not have permission to perform this action because your account " "is disabled."
     )
 
     def has_permission(self, request, view):

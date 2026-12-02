@@ -67,7 +67,8 @@ new-django:
 	@test -n "$(NAME)" || (echo "usage: make new-django NAME=myapp"; exit 1)
 	@test ! -e "$(NAME)" || (echo "already exists: $(NAME)"; exit 1)
 	@mkdir -p "$(NAME)"
-	@cp -R packs/django-starter/templates/backend "$(NAME)/backend"
+	@cp -R packs/django-starter "$(NAME)/backend"
+	@rm -f "$(NAME)/backend/plugin.json"
 	@echo "Created $(NAME)/backend"
 	@echo "Next:"
 	@echo "  cd $(NAME)/backend"

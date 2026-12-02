@@ -136,8 +136,7 @@ make migrate
 make run
 ```
 
-`make new-django` copies `packs/django-starter/templates/backend` into
-`./myapp/backend`. It does not render or rename anything. The copy uses split
+`make new-django` copies `packs/django-starter` into `./myapp/backend`. It does not render or rename anything. The copy uses split
 settings, a non-root container, a custom user model, a client-adapter example,
 and a health endpoint. It is a corrected version of the `django-tmp/backend`
 layout, not a byte-for-byte copy.

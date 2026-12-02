@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TEMPLATE = ROOT / "packs/django-starter/templates/backend"
+TEMPLATE = ROOT / "packs/django-starter"
 
 
 def test_template_exists():

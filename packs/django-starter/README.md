@@ -1,50 +1,67 @@
-# django-starter
+# Django backend
 
-A corrected Django backend template.
+Copied from the harness `django-starter` pack with `make new-django`.
 
-## What you get
-
-`templates/backend/` is a ready-to-copy Django project:
-
-- split settings: `base`, `local`, `test`, `production`;
-- a custom user model with a UUID primary key;
-- timestamp and soft-delete mixins;
-- a client adapter with a local fake and a cloud client;
-- a health endpoint;
-- a non-root Dockerfile and a Compose file;
-- a CI workflow with lint, tests, a migration check, and a deploy check.
-
-## How to use it
-
-From the harness root:
+## Quickstart
 
 ```bash
-make new-django NAME=myapp
-cd myapp/backend
 cp .env.example .env
 make install
+make migrate
+make run
 ```
 
-`make new-django` creates the folder and copies `templates/backend` into it.
-It does not render templates or rename the package. The package name is `api`.
-Rename the `api/` folder and its references if you want a different name.
+The API is at `http://127.0.0.1:8000/api/health/`.
+The admin is at `http://127.0.0.1:8000/admin/`.
 
-## What this pack does not do
+Create an admin user:
 
-- It does not run Django.
-- It does not install dependencies.
-- It does not talk to a database.
-- It does not import harness core code, and the core does not import it.
+```bash
+.venv/bin/python manage.py createsuperuser
+```
 
-## Corrections from django-tmp
+## Layout
 
-| Original | This template |
-|---|---|
-| One settings module with environment branches | Split settings, selected by `DJANGO_SETTINGS_MODULE` |
-| `ALLOWED_HOSTS = ["*"]` | Environment-driven, fail closed in production |
-| Optional `SECRET_KEY` | Required in production |
-| `DEBUG` read as a string | Parsed as a boolean |
-| Wildcard logging import | A `LOGGING` dict in settings |
-| Example views that call undefined clients | A working health endpoint and a client adapter |
-| Heroku-only deploy notes | Non-root Docker, a migration step, GitHub Actions |
-| Committed `.env` | `.env.example` only |
+```text
+api/
+  settings/       split settings: base, local, test, production
+  core/           user model, mixins, admin
+  db/             example app and health endpoint
+  permissions/    reusable DRF permissions
+  clients/        capability adapters (base, local, cloud)
+```
+
+## Checks
+
+```bash
+make check
+```
+
+`make check` runs ruff, pytest, a migration check, and Django's deploy check.
+
+## Settings
+
+- `local` uses SQLite when `POSTGRES_HOST` is empty.
+- `test` uses an in-memory database and a fast password hasher.
+- `production` requires `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS`.
+
+Never commit `.env`. Use `.env.example` for names and safe placeholders.
+
+## Client adapters
+
+The auth client follows the base/local/cloud pattern:
+
+- `base.py` is the contract.
+- `local.py` is the offline fake.
+- `cloud.py` calls a real service.
+
+Select one with `AUTH_CLIENT_CLASS`. Tests use the local fake.
+
+## Docker
+
+```bash
+make docker
+```
+
+The container runs as a non-root user and applies migrations before it starts
+the web process.

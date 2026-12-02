@@ -43,7 +43,7 @@ harness/
 
 | Pack | What it adds |
 |---|---|
-| `django-starter` | a Django backend template, copied by `make new-django` |
+| `django-starter` | a Django backend template at `packs/django-starter/`, copied by `make new-django` |
 | `containerized-devstack` | a pinned clone, not vendored |
 | `os-migrate` | a reference pack, not vendored |
 
