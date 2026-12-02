@@ -1,4 +1,4 @@
-# harness-ctl hello, world!
+# harness-ctl
 [![python](https://img.shields.io/pypi/pyversions/3)](https://www.python.org/downloads/)
 
 A learning-oriented OpenCode harness. It gives a model skills, tools, guardrails, and a place to work.
