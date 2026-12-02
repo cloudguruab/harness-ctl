@@ -67,7 +67,7 @@ A build turn ends with four lines: `Changed`, `Checked`, `Open`, and `Next`.
 
 ## Modes
 
-Read `.harness-mode` at the start of a turn. The file is local. Git ignores the harness state folder.
+Read `.harness-mode` at the start of a turn. The file is local. Git ignores `.harness-mode`.
 
 | Mode | Writes files | Commands |
 |---|---|---|
@@ -79,6 +79,8 @@ Set the mode with the command or with `harness-ctl guard mode duck`. The command
 `duck` also asks before an edit in the agent frontmatter. That ask is a prompt limit, not a kernel limit. Do not describe it as a sandbox.
 
 `scaffold` stops at the first failed check. It keeps one pull request under 500 changed lines. Split the work when the diff grows past that budget.
+
+A text file stays under 1500 lines. `harness-ctl guard files` checks that budget. `harness-ctl guard size` checks the pull request.
 
 ## Skills
 
@@ -101,14 +103,7 @@ Lola copies public skills into `.opencode/skills/`. Private skills stay in `.ope
 
 ## Bundles
 
-A bundle is a git checkout with `plugin.json` and `skills/<name>/SKILL.md`. It is not an application.
-
-```bash
-lola mod add https://github.com/org/my-bundle.git
-lola install my-bundle -a opencode -f
-```
-
-Lola stores the checkout in its module store. This repo does not import bundle code. Read `docs/packs.md`.
+A bundle is a git checkout with `plugin.json` and `skills/`. Lola installs it. This repo does not import bundle code. Read `docs/packs.md`.
 
 ## Core commands
 
@@ -127,19 +122,7 @@ Lola stores the checkout in its module store. This repo does not import bundle c
 
 ## Lint and eval
 
-Lint and eval are core behavior. They are not a separate product and not a skill you install later.
-
-`harness-ctl lint` reads Markdown. It skips code fences, frontmatter, and tables. Rules live in `src/harness/lint/data/`. The engine reads those files. Do not put a phrase list in Python.
-
-| Profile | Checks |
-|---|---|
-| `ste` | Sentence shape, banned words, contractions, passive voice |
-| `slop` | Predictable AI writing patterns |
-| `all` | Both sets |
-
-An error fails the command. A warning fails the command only with `--strict`.
-
-`harness-ctl eval` accepts a JSON list of text and dimension scores. It grades, aggregates, and ranks. The default client is local and offline. A cloud client is optional and fails closed when its key is missing.
+Lint and eval are core behavior. They are not a separate product. Read `docs/lint.md`.
 
 ## Packaging
 
@@ -160,18 +143,7 @@ Do not generate `lesson` with Lola. The OpenCode target in Lola sets a generated
 
 ## File map
 
-```text
-.opencode/agents/lesson.md     agent prompt
-.opencode/commands/            /duck and /scaffold
-.opencode/skills/private/      local skills, gitignored
-skills/                        public skills
-src/harness/cli.py             command entry point
-src/harness/lint/              prose checks and rule data
-src/harness/eval/              rubric scoring and ranking
-src/harness/catalog/           skill discovery
-src/harness/guard/             line budgets and mode
-docs/                          human documents
-```
+The folder map is `docs/devel/layout.md`.
 
 ## Out of scope
 

@@ -8,6 +8,8 @@ harness-ctl is the control repo. The model is not in this repo. An application c
 src/harness/          Python core
 skills/               public skills
 docs/                 human documentation
+plugin.json           module manifest for Lola
+scripts/              setup and local CI helpers
 .opencode/agents/     the primary agent
 .opencode/commands/   /duck and /scaffold
 .opencode/skills/     generated public skills and the private folder

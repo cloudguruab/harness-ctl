@@ -18,6 +18,7 @@ htmlcov/
 
 # Local state.
 .harness/
+.harness-mode
 
 # Local CI state
 .act/

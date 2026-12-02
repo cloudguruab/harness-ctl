@@ -24,12 +24,7 @@ Keep each pull request under 500 changed lines. Run `harness-ctl guard size` bef
 
 ## Layout
 
-```text
-src/harness/     command, linter, eval, guard, catalog
-skills/          public skills
-docs/            human documentation
-.opencode/       agent, commands, and the ignored private skill folder
-```
+The folder map is `docs/devel/layout.md`.
 
 ## A skill change
 
@@ -46,4 +41,4 @@ Add the rule to `src/harness/lint/data/ste.yaml` or `slop.yaml`. Do not hard-cod
 
 ## CI
 
-GitHub Actions runs lint, tests, skill validation, and the pull-request size check. Run the same workflow locally with `make act`. Read `docs/devel/ci-with-act.md`.
+GitHub Actions runs lint, tests, skill validation, and the pull-request size check. Run that workflow on this machine with `make act`. Read `docs/devel/ci-with-act.md`.
