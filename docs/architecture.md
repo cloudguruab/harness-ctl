@@ -110,7 +110,7 @@ harness-ctl packs validate
 harness-ctl install
 ```
 
-`add` stores a name and an absolute path in `.harness/packs.json`. Git ignores that file. It does not copy the bundle into this repo. When `plugin.json` is missing, `add` writes it in that checkout. `add` then copies the pack skills into `.opencode/skills/`.
+`add` stores a name and an absolute path in `.harness/packs.json`. Git ignores that file. It does not copy the bundle into this repo. `add` writes a missing `plugin.json` in that checkout and copies the pack skills into `.opencode/skills/`.
 
 A committed bundle can live at `packs/<name>/`. `packs list` marks it `local`. The core does not import pack code.
 
