@@ -15,7 +15,8 @@ Keep each pull request under 500 changed lines. Run `harness-ctl guard size` bef
 ## Rules
 
 - Do not commit `.env`, secrets, or `.opencode/skills/private/`.
-- Do not commit a pack. Register the project with `harness-ctl packs add`.
+- Do not commit an application into this repo.
+- A pack is a skill bundle. Commit one under `packs/<name>/`, or register an external git checkout.
 - Do not import pack code from `src/harness/`.
 - Put prose rules in `src/harness/lint/data/`, not in Python.
 - Put reusable guidance in `skills/`, not in the agent prompt.

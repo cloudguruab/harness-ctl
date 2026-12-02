@@ -17,7 +17,8 @@ This repo is the harness. The model is not.
 - `src/harness/` — CLI, lint, eval, guard, install, catalog
 - `skills/` — public skills, one `SKILL.md` per folder
 - `.opencode/skills/private/` — private skills, gitignored
-- A pack is a project you work in. Register it with `harness-ctl packs add`. Do not commit it here.
+- A pack is a skill bundle. The core does not import pack code.
+- Do not commit an application into this repo.
 - `.opencode/agents/` — the primary agent
 - `.opencode/commands/` — `/duck` and `/scaffold`
 - `docs/` — human documentation

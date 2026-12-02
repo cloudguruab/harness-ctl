@@ -31,7 +31,7 @@ def repo_root() -> Path:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="harness-ctl",
-        description="Control OpenCode from a local checkout. Register packs. Lint and eval.",
+        description="Control OpenCode from a local checkout. Install skill packs. Lint and eval.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -72,17 +72,19 @@ def build_parser() -> argparse.ArgumentParser:
     new_skill.add_argument("--private", action="store_true")
     new_skill.set_defaults(func=cmd_skills_new)
 
-    pack_parser = sub.add_parser("packs", help="register projects you work in")
+    pack_parser = sub.add_parser("packs", help="register skill-bundle git checkouts")
     pack_sub = pack_parser.add_subparsers(dest="action", required=True)
-    add_pack = pack_sub.add_parser("add", help="register a project directory")
+    add_pack = pack_sub.add_parser("add", help="register a skill-bundle checkout")
     add_pack.add_argument("path")
     add_pack.add_argument("--name")
     add_pack.set_defaults(func=cmd_packs_add)
-    pack_sub.add_parser("list", help="list registered projects").set_defaults(func=cmd_packs_list)
-    remove_pack = pack_sub.add_parser("remove", help="remove a project from the registry")
+    pack_sub.add_parser("list", help="list local and registered packs").set_defaults(
+        func=cmd_packs_list
+    )
+    remove_pack = pack_sub.add_parser("remove", help="remove a registered pack")
     remove_pack.add_argument("name")
     remove_pack.set_defaults(func=cmd_packs_remove)
-    pack_sub.add_parser("validate", help="check that registered paths exist").set_defaults(
+    pack_sub.add_parser("validate", help="check that each pack is a skill bundle").set_defaults(
         func=cmd_packs_validate
     )
 
@@ -213,10 +215,10 @@ def cmd_packs_add(args: argparse.Namespace) -> int:
 def cmd_packs_list(args: argparse.Namespace) -> int:
     found = pack_catalog.load(repo_root())
     if not found:
-        print("no packs registered")
+        print("no packs")
         return 0
     for pack in found:
-        print(f"{pack.name:24} {pack.path}")
+        print(f"{pack.name:24} {pack.source:12} {pack.path}")
     return 0
 
 

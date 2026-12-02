@@ -1,12 +1,13 @@
 # Repo layout
 
-harness-ctl is the control repo. The model is not in this repo. A pack is not in this repo.
+harness-ctl is the control repo. The model is not in this repo. An application checkout is not in this repo.
 
 ## Folders
 
 ```text
 src/harness/          Python core
 skills/               public skills
+packs/                committed skill bundles
 docs/                 human documentation
 .opencode/agents/     the primary agent
 .opencode/commands/   /duck and /scaffold

@@ -14,19 +14,17 @@ class InstallResult:
     destination: Path
 
 
-def install(root: Path) -> InstallResult:
-    """Copy `skills/*` into `.opencode/skills/` and keep `private/` intact."""
-    source = root / "skills"
-    destination = root / ".opencode/skills"
-    destination.mkdir(parents=True, exist_ok=True)
-    (destination / "private").mkdir(parents=True, exist_ok=True)
+def _copy_skills(source: Path, destination: Path, protected: set[str]) -> tuple[int, int]:
     installed = 0
     skipped = 0
-    if not source.exists():
-        return InstallResult(0, 0, destination)
+    if not source.is_dir():
+        return installed, skipped
     for item in sorted(source.iterdir()):
         skill = item / "SKILL.md"
         if not item.is_dir() or not skill.exists():
+            skipped += 1
+            continue
+        if item.name in protected:
             skipped += 1
             continue
         target = destination / item.name
@@ -34,4 +32,24 @@ def install(root: Path) -> InstallResult:
             shutil.rmtree(target)
         shutil.copytree(item, target)
         installed += 1
+        protected.add(item.name)
+    return installed, skipped
+
+
+def install(root: Path) -> InstallResult:
+    """Copy core skills, then pack skills, into `.opencode/skills/`.
+
+    Core skill names win. `private/` stays in place.
+    """
+    from harness.catalog.packs import skill_roots
+
+    destination = root / ".opencode/skills"
+    destination.mkdir(parents=True, exist_ok=True)
+    (destination / "private").mkdir(parents=True, exist_ok=True)
+    protected = {"private"}
+    installed, skipped = _copy_skills(root / "skills", destination, protected)
+    for source in skill_roots(root):
+        added, missed = _copy_skills(source, destination, protected)
+        installed += added
+        skipped += missed
     return InstallResult(installed, skipped, destination)

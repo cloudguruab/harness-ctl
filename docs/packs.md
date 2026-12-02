@@ -1,33 +1,38 @@
 # Packs
 
-A pack is a project you work in. It is not a template, and it is not a folder in this repo.
+A pack is an optional skill bundle. It is a git checkout, not an application and not a template.
 
-## Register a project
+## Bundle layout
 
-```bash
-harness-ctl packs add /path/to/your-project
-harness-ctl packs list
-harness-ctl packs remove your-project
+```text
+my-pack/
+  plugin.json
+  skills/
+    one-skill/
+      SKILL.md
 ```
 
-The registry file is `.harness/packs.json`. Git ignores it. A clone starts with an empty registry.
+`plugin.json` needs a `name`. `skills/` needs at least one `SKILL.md`. The core does not import pack code.
 
-`harness-ctl packs validate` checks that each registered path is still a directory.
+## Register a checkout
 
-## What not to put here
+```bash
+harness-ctl packs add /path/to/my-pack
+harness-ctl packs list
+harness-ctl packs validate
+harness-ctl install
+```
 
-- Do not copy a project into harness-ctl.
-- Do not add a Make target that creates a project.
-- Do not replace the GitHub "start from a template" control. A Django starter, or any other starter, stays in its own gist or repository.
+`add` stores a name and an absolute path in `.harness/packs.json`. Git ignores that file. It does not copy the bundle into this repo.
 
-After you create a project, register the checkout. The harness then knows where you work. The project keeps its own history.
+A committed bundle can also live at `packs/<name>/` in this repo. `packs list` shows it as `local`. Do not register that name again.
 
-## Sandbox, later
+`install` copies pack skills into `.opencode/skills/`. A core skill with the same name wins.
 
-A sandbox limits what an OpenCode session can read, write, and reach on the network. That is a later step. It is not a pack.
+## Remove
 
-Do not use an OpenStack development stack for this. That stack builds a cloud lab. It does not wrap an agent.
+```bash
+harness-ctl packs remove my-pack
+```
 
-`nono` fits the job. It sandboxes the OpenCode process with a local policy. It is not a dependency yet. Add it when the sandbox step starts. Until then, `duck` mode is the local limit: the agent reads and explains, and it does not edit files.
-
-Do not add a local image registry for this step. A registry stores container images. It does not decide what an agent may touch. Add a registry only if a later step must publish pack images.
+That removes a registered path only. Delete a local `packs/<name>/` folder to remove a committed bundle.

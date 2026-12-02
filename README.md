@@ -45,7 +45,7 @@ A build turn ends with `Changed`, `Checked`, `Open`, and `Next`.
 make check                              # lint, test, and validate skills
 harness-ctl lint README.md              # check prose
 harness-ctl eval --input scores.json    # score and rank output
-harness-ctl packs add /path/to/project  # register a project
+harness-ctl packs add /path/to/skill-bundle
 harness-ctl skills list                 # list public and private skills
 ```
 
@@ -53,14 +53,12 @@ harness-ctl skills list                 # list public and private skills
 
 ## Packs
 
-A pack is a project you work in. It stays in its own repository.
+A pack is a skill bundle in a git checkout. `harness-ctl install` copies its skills into OpenCode.
 
 ```bash
-harness-ctl packs add /path/to/your-project
-harness-ctl packs list
+harness-ctl packs add /path/to/skill-bundle
+harness-ctl install
 ```
-
-The registry is local. Git ignores it. Start a new project from GitHub. Then register the checkout.
 
 ## Skills
 
@@ -78,7 +76,7 @@ Use a private skill for a local convention. Do not copy it into `skills/`.
 ## Docs
 
 - `docs/architecture.md` is the public design.
-- `docs/packs.md` explains the registry.
+- `docs/packs.md` explains skill bundles.
 - `docs/lint.md` explains the prose checks.
 - `docs/contributing.md` explains a change to this repo.
 

@@ -7,7 +7,7 @@ The model is not part of this repo. The repo closes the gaps a model cannot clos
 | Gap | What closes it |
 |---|---|
 | No execution | the `harness-ctl` command and Make targets |
-| No durable state | files in this checkout, skills, and the local pack registry |
+| No durable state | files in this checkout, skills, and packs |
 | No fresh knowledge | `skills/` and `docs/` |
 | No self-check | `harness-ctl lint`, `harness-ctl eval`, pytest, and CI |
 | No environment | `make setup`, the virtualenv, pre-commit, and `act` |
@@ -18,14 +18,14 @@ The model is not part of this repo. The repo closes the gaps a model cannot clos
 - Eleven public skills.
 - A linter. Simplified Technical English checks and AI-writing checks are core behavior, not a separate product.
 - A rubric evaluator.
-- A local registry of projects you work in.
+- Optional skill-bundle packs. A committed pack lives under `packs/`.
 
 ## What is not in the repo
 
-- Project templates. Start a project from GitHub. Then register the checkout as a pack.
+- Application source. Keep each application in its own repository.
 - Private skills. Those stay on your machine.
 - Observability. That work is separate.
-- A sandbox. See `docs/packs.md` for the later choice.
+- A sandbox. See `docs/architecture.md`. That limit is later work.
 
 ## Read next
 

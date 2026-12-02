@@ -37,13 +37,13 @@ A pack is not in this repo. A pack is a project you already have. You register i
 - `.opencode/agents/lesson.md` is the agent prompt. Commit it. Do not treat it as the user manual.
 - `.opencode/commands/duck.md` and `.opencode/commands/scaffold.md` set the mode.
 - `skills/` holds the public skills. Git tracks them.
-- `src/harness/` holds the command, the linter, the evaluator, the guard, and the pack registry.
+- `src/harness/` holds the command, the linter, the evaluator, the guard, and the registries.
 - `docs/` holds the human documents.
 - `plugin.json` marks this checkout as a module that Lola can install.
 
 ## What does not ship
 
-- Project source. Start a project in its own repository. Then run `harness-ctl packs add`.
+- Application source. Keep each application in its own repository.
 - Project templates. Use the host that already creates a repository from a template.
 - Private skills. They stay in `.opencode/skills/private/`. Git ignores that folder.
 - A process sandbox. `duck` mode is the current limit. A kernel sandbox is later work.
@@ -97,22 +97,22 @@ Private skills use the same file shape. OpenCode reads them. They take precedenc
 
 Create a private skill with `harness-ctl skills new <name> --private`. Do not move it into `skills/`.
 
-`harness-ctl install` copies public skills into `.opencode/skills/`. It leaves `private/` in place.
+`harness-ctl install` copies public skills, then pack skills, into `.opencode/skills/`. A core skill name wins. It leaves `private/` in place.
 
 ## Packs
 
-The registry file is `.harness/packs.json`. Git ignores it. A clone starts with an empty registry.
+A pack is a skill bundle in a git checkout. It has `plugin.json` and `skills/<name>/SKILL.md`. It is not an application.
 
 ```bash
-harness-ctl packs add /path/to/project
+harness-ctl packs add /path/to/skill-bundle
 harness-ctl packs list
-harness-ctl packs remove project
 harness-ctl packs validate
+harness-ctl install
 ```
 
-`add` stores a name and an absolute path. It does not copy files. `validate` checks that each path is still a directory.
+`add` stores a name and an absolute path in `.harness/packs.json`. Git ignores that file. It does not copy the bundle into this repo.
 
-The core does not import code from a pack. A pack does not import the core. The agent works inside the registered project with the skills from this checkout.
+A committed bundle can live at `packs/<name>/`. `packs list` marks it `local`. The core does not import pack code.
 
 ## Core commands
 
@@ -124,8 +124,8 @@ The core does not import code from a pack. A pack does not import the core. The 
 | `harness-ctl guard size` | Fail when a pull request exceeds the line budget |
 | `harness-ctl guard mode` | Read or set `duck` or `scaffold` |
 | `harness-ctl skills` | List, validate, or create a skill |
-| `harness-ctl packs` | Register a project path |
-| `harness-ctl install` | Copy public skills into `.opencode/skills/` |
+| `harness-ctl packs` | Register a skill-bundle git checkout |
+| `harness-ctl install` | Copy core skills and pack skills into `.opencode/skills/` |
 
 `harness` is the same command.
 
@@ -173,7 +173,8 @@ skills/                        public skills
 src/harness/cli.py             command entry point
 src/harness/lint/              prose checks and rule data
 src/harness/eval/              rubric scoring and ranking
-src/harness/catalog/           skill discovery and pack registry
+src/harness/catalog/           skill discovery and packs
+packs/                         committed skill bundles
 src/harness/guard/             line budgets and mode
 src/harness/install/           copy public skills into OpenCode
 docs/                          human documents
