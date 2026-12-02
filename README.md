@@ -1,8 +1,8 @@
 # harness-ctl
 
-Clone this repo. Run one command. OpenCode then has the `lesson` agent.
+harness-ctl is a skills template for sandboxed coding agents. It holds the agent, skills, and checks.
 
-This repo controls the agent. It does not hold the projects you build.
+Clone this repo. Run one command. OpenCode then has the `lesson` agent.
 
 ## Start
 
@@ -57,7 +57,7 @@ harness-ctl guard size [--base REF] [--max N]
 harness-ctl guard mode [duck|scaffold] [--check]
 harness-ctl skills list
 harness-ctl skills validate
-harness-ctl skills new NAME [--private]
+harness-ctl skills new NAME
 ```
 
 `lint` reads Markdown. The default profile is `all`. `--strict` fails on a warning. `--changed` reads files that git shows as new or edited. `--format json` prints the findings as JSON.
@@ -66,7 +66,7 @@ harness-ctl skills new NAME [--private]
 
 `guard files` defaults to 1500 lines. `guard size` defaults to 500 changed lines against `origin/main`. `guard mode` with no value prints the current mode. `--check` prints `duck` or `scaffold`.
 
-`skills new` writes a public skill. `--private` writes under `.opencode/skills/private/`.
+`skills new` writes `skills/<name>/SKILL.md`.
 
 ### Make
 
@@ -79,7 +79,6 @@ make format
 make test
 make check
 make skills
-make private
 make act
 make clean
 ```
@@ -93,8 +92,7 @@ make clean
 | `make format` | Format and fix Python with Ruff |
 | `make test` | Run pytest |
 | `make check` | Lint, test, validate skills, and check the 1500-line file budget |
-| `make skills` | List public and private skills |
-| `make private` | Create `.opencode/skills/private/` and list the skills there |
+| `make skills` | List the skills in `skills/` |
 | `make act` | Run the GitHub Actions workflow on this machine |
 | `make clean` | Remove build and cache files |
 
@@ -157,20 +155,7 @@ The checkout command is `lola install harness-ctl -a opencode -f .`. Use `-f` to
 
 ## Skills
 
-Public skills live in `skills/`. Git tracks them. The list is in `skills/README.md`.
-
-Private skills live in `.opencode/skills/private/`. Git ignores that folder. OpenCode reads the folder during a session.
-
-A private skill holds a convention for this machine. Do not copy it into `skills/`.
-
-### Add a private skill
-
-```bash
-make private
-harness-ctl skills new my-skill --private
-```
-
-`make private` creates the private folder when it is missing. `skills new` writes `SKILL.md` in that folder. Edit the new file. Keep the folder name equal to the `name` field.
+Skills live in `skills/`. Git tracks them. The list is in `skills/README.md`.
 
 ## Docs
 

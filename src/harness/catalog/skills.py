@@ -22,7 +22,6 @@ class Skill:
     name: str
     description: str
     path: Path
-    private: bool
 
 
 def parse_frontmatter(path: Path) -> dict[str, Any]:
@@ -38,34 +37,30 @@ def parse_frontmatter(path: Path) -> dict[str, Any]:
     return data
 
 
-def discover(root: Path, include_private: bool = True) -> list[Skill]:
-    """Find skills one level under `skills/` and under the private folder."""
-    roots: list[tuple[Path, bool]] = [(root / "skills", False)]
-    if include_private:
-        roots.append((root / ".opencode/skills/private", True))
+def discover(root: Path) -> list[Skill]:
+    """Find skills one level under `skills/`."""
+    base = root / "skills"
+    if not base.exists():
+        return []
     found: list[Skill] = []
-    for base, private in roots:
-        if not base.exists():
-            continue
-        for path in sorted(base.glob("*/SKILL.md")):
-            data = parse_frontmatter(path)
-            found.append(
-                Skill(
-                    name=str(data.get("name", path.parent.name)),
-                    description=str(data.get("description", "")),
-                    path=path,
-                    private=private,
-                )
+    for path in sorted(base.glob("*/SKILL.md")):
+        data = parse_frontmatter(path)
+        found.append(
+            Skill(
+                name=str(data.get("name", path.parent.name)),
+                description=str(data.get("description", "")),
+                path=path,
             )
+        )
     return found
 
 
-def validate(root: Path, include_private: bool = True) -> list[str]:
+def validate(root: Path) -> list[str]:
     """Return every problem found in the skill folders."""
     errors: list[str] = []
     names: dict[str, Path] = {}
     descriptions: dict[str, Path] = {}
-    for skill in discover(root, include_private=include_private):
+    for skill in discover(root):
         if not NAME.match(skill.name):
             errors.append(f"{skill.path}: name {skill.name!r} must be lowercase and hyphenated")
         if skill.path.parent.name != skill.name:
@@ -102,11 +97,11 @@ def _check_links(path: Path) -> list[str]:
     return errors
 
 
-def new_skill(root: Path, name: str, private: bool = False) -> Path:
+def new_skill(root: Path, name: str) -> Path:
     """Create a minimal skill folder and return the SKILL.md path."""
     if not NAME.match(name):
         raise SkillError("skill name must be lowercase and hyphenated")
-    base = root / (".opencode/skills/private" if private else "skills")
+    base = root / "skills"
     target = base / name / "SKILL.md"
     if target.exists():
         raise SkillError(f"skill already exists: {target}")

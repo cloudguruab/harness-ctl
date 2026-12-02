@@ -67,7 +67,6 @@ def build_parser() -> argparse.ArgumentParser:
     skills_sub.add_parser("validate").set_defaults(func=cmd_skills_validate)
     new_skill = skills_sub.add_parser("new")
     new_skill.add_argument("name")
-    new_skill.add_argument("--private", action="store_true")
     new_skill.set_defaults(func=cmd_skills_new)
 
     return parser
@@ -161,8 +160,7 @@ def cmd_guard_mode(args: argparse.Namespace) -> int:
 def cmd_skills_list(args: argparse.Namespace) -> int:
     root = repo_root()
     for skill in skill_catalog.discover(root):
-        label = "private" if skill.private else "public"
-        print(f"{skill.name:40} {label:8} {skill.path}")
+        print(f"{skill.name:40} {skill.path}")
     return 0
 
 
@@ -179,7 +177,7 @@ def cmd_skills_validate(args: argparse.Namespace) -> int:
 
 
 def cmd_skills_new(args: argparse.Namespace) -> int:
-    path = skill_catalog.new_skill(repo_root(), args.name, private=args.private)
+    path = skill_catalog.new_skill(repo_root(), args.name)
     print(f"created {path}")
     return 0
 

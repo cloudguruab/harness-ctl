@@ -11,8 +11,6 @@ if ! command -v lola >/dev/null 2>&1; then
   exit 1
 fi
 
-mkdir -p .opencode/skills/private
-
 lola_home="${LOLA_HOME:-$HOME/.lola}"
 if [[ -d "$lola_home/modules/harness-ctl" ]]; then
   lola mod update harness-ctl

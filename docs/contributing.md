@@ -1,6 +1,6 @@
 # Contributing
 
-Change the control repo. Do not add a project tree to it.
+Change this repo. Keep application code in its own checkout.
 
 ## Before you push
 
@@ -14,7 +14,7 @@ Keep each pull request under 500 changed lines. Run `harness-ctl guard size` bef
 
 ## Rules
 
-- Do not commit `.env`, secrets, or `.opencode/skills/private/`.
+- Do not commit `.env` or secrets.
 - Do not commit an application into this repo.
 - A skill bundle lives in its own git checkout. Lola installs it. Read `docs/packs.md`.
 - Do not import bundle code from `src/harness/`.
@@ -32,8 +32,6 @@ The folder map is `docs/devel/layout.md`.
 2. Keep the folder name equal to the `name` field.
 3. Keep the file under 1500 lines.
 4. Run `harness-ctl skills validate`.
-
-A private skill uses `--private`. It does not enter git.
 
 ## A linter change
 

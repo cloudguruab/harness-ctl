@@ -1,4 +1,4 @@
-# Public skills
+# Skills
 
 These skills ship with harness-ctl. Git tracks this folder.
 
@@ -15,15 +15,3 @@ These skills ship with harness-ctl. Git tracks this folder.
 | `troubleshoot-kubernetes-deployments` | Diagnose a workload failure |
 | `debug-queues-and-consumers` | Trace a queue or consumer |
 | `investigate-performance-bottlenecks` | Diagnose latency or throughput |
-
-## Private skills
-
-Private skills do not live in this folder. Put them in `.opencode/skills/private/`. Git ignores that path. OpenCode still reads it.
-
-A private skill holds a team runbook or a local convention. Do not copy one into `skills/`.
-
-Create one with:
-
-```bash
-harness-ctl skills new my-skill --private
-```

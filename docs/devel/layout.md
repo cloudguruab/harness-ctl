@@ -1,6 +1,6 @@
 # Repo layout
 
-harness-ctl is the control repo. The model is not in this repo. An application checkout is not in this repo.
+harness-ctl is a skills template for sandboxed coding agents. It holds the agent, skills, and checks. The model stays outside this repo. Keep application code in the checkout that owns it.
 
 ## Folders
 
@@ -12,7 +12,7 @@ plugin.json           module manifest for Lola
 scripts/              setup and local CI helpers
 .opencode/agents/     the primary agent
 .opencode/commands/   /duck and /scaffold
-.opencode/skills/     generated public skills and the private folder
+.opencode/skills/     skills copied by Lola
 tests/                pytest
 ```
 
@@ -33,6 +33,5 @@ tests/                pytest
 
 - The core does not import code from a skill bundle.
 - A skill is a folder with `SKILL.md`.
-- Private skills live in `.opencode/skills/private/` and never enter git.
 - Each file stays under 1500 lines.
 - Each pull request stays under 500 changed lines.

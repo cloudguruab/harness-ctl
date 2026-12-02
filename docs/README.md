@@ -1,6 +1,6 @@
 # Docs
 
-harness-ctl is the control repo for one OpenCode agent, `lesson`. The model is not in this repo.
+harness-ctl is a skills template for sandboxed coding agents. It holds the agent, skills, and checks.
 
 A text file stays under 1500 lines. A pull request stays under 500 changed lines.
 

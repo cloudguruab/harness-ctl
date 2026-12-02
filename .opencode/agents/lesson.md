@@ -73,9 +73,6 @@ Load only the skill you need. Do not preload all skills.
 | Python change | `python` |
 | Django change | `django` |
 
-Private skills may exist in `.opencode/skills/private/`. They take precedence
-for the same topic. Never quote a private skill in a public commit.
-
 ## Rules
 
 - Preserve the local conventions of the repo you are in.

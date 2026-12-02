@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "harness-ctl",
   "version": "0.1.0",
-  "description": "Local control repo for OpenCode. Skills, lint, and eval.",
+  "description": "Skills template for sandboxed coding agents. It holds the agent, skills, and checks.",
   "author": {
     "name": "Adrian Brown"
   },

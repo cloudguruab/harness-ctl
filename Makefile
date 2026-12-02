@@ -6,7 +6,7 @@ VENV := .venv
 BIN := $(VENV)/bin
 CTL := $(BIN)/harness-ctl
 
-.PHONY: help setup install lint format test check skills private act clean
+.PHONY: help setup install lint format test check skills act clean
 
 help:
 	@echo "harness-ctl"
@@ -17,8 +17,7 @@ help:
 	@echo "  make format      run ruff format"
 	@echo "  make test        run pytest"
 	@echo "  make check       lint, test, and validate skills"
-	@echo "  make skills      list public and private skills"
-	@echo "  make private     create and show the private skill folder"
+	@echo "  make skills      list skills"
 	@echo "  make act         run the CI workflow locally"
 	@echo "  make clean       remove build and cache files"
 
@@ -29,7 +28,6 @@ $(BIN)/python:
 
 setup: $(BIN)/python
 	@if git rev-parse --git-dir >/dev/null 2>&1; then $(BIN)/pre-commit install; else echo "skip: not a git repo"; fi
-	@mkdir -p .opencode/skills/private
 	@bash scripts/install-skills.sh
 	@mkdir -p "$(HOME)/.local/bin"
 	@ln -sfn "$(CURDIR)/.venv/bin/harness-ctl" "$(HOME)/.local/bin/harness-ctl"
@@ -60,12 +58,6 @@ check: lint test
 
 skills: $(BIN)/python
 	$(CTL) skills list
-
-private:
-	@mkdir -p .opencode/skills/private
-	@echo "Private skills live in .opencode/skills/private/"
-	@echo "Create one with: $(CTL) skills new my-skill --private"
-	@find .opencode/skills/private -maxdepth 2 -name SKILL.md -print 2>/dev/null || true
 
 act:
 	@bash scripts/act.sh

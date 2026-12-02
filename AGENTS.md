@@ -6,7 +6,7 @@ This repo is the harness. The model is not.
 
 - Keep each change under 500 changed lines.
 - Run `make check` before you push.
-- Do not commit `.env`, secrets, or anything under `.opencode/skills/private/`.
+- Do not commit `.env` or secrets.
 - Do not import bundle code from `src/harness/`.
 - Put prose rules in `src/harness/lint/data/`, not in Python.
 - Put reusable guidance in `skills/`, not in the agent prompt.
@@ -15,8 +15,7 @@ This repo is the harness. The model is not.
 ## Layout
 
 - `src/harness/` — CLI, lint, eval, guard, catalog
-- `skills/` — public skills, one `SKILL.md` per folder
-- `.opencode/skills/private/` — private skills, gitignored
+- `skills/` — skills, one `SKILL.md` per folder
 - A skill bundle is a separate git checkout. Lola installs it.
 - Do not commit an application into this repo.
 - `.opencode/agents/` — the primary agent
@@ -44,7 +43,7 @@ This repo is the harness. The model is not.
 
 - Keep each change under 500 changed lines.
 - Run `make check` before you push.
-- Do not commit `.env`, secrets, or anything under `.opencode/skills/private/`.
+- Do not commit `.env` or secrets.
 - Do not import bundle code from `src/harness/`.
 - Put prose rules in `src/harness/lint/data/`, not in Python.
 - Put reusable guidance in `skills/`, not in the agent prompt.
@@ -53,8 +52,7 @@ This repo is the harness. The model is not.
 ## Layout
 
 - `src/harness/` — CLI, lint, eval, guard, catalog
-- `skills/` — public skills, one `SKILL.md` per folder
-- `.opencode/skills/private/` — private skills, gitignored
+- `skills/` — skills, one `SKILL.md` per folder
 - A skill bundle is a separate git checkout. Lola installs it.
 - Do not commit an application into this repo.
 - `.opencode/agents/` — the primary agent

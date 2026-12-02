@@ -12,9 +12,7 @@ venv/
 htmlcov/
 .lola
 
-# Generated OpenCode content.
-# Lola copies public skills here.
-# Private skills live here and never enter git.
+# Generated OpenCode content. Lola copies skills here.
 .opencode/skills/
 
 # Local state.

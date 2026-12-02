@@ -17,7 +17,6 @@ DEFAULT_MAX_PR_LINES = 500
 DEFAULT_LOG_LEVEL = "WARNING"
 DEFAULT_LLM_CLASS = "harness.providers.llm.LocalLLM"
 DEFAULT_STORE_CLASS = "harness.providers.store.LocalStore"
-DEFAULT_PRIVATE_DIR = ".opencode/skills/private"
 DEFAULT_PUBLIC_SKILLS = "skills"
 
 

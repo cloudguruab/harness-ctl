@@ -1,10 +1,10 @@
 # Architecture
 
-This document is the public design of harness-ctl. It does not describe a private skill, a personal runbook, or a project template.
+This document is the design of harness-ctl.
 
 ## Purpose
 
-harness-ctl is a control repository for OpenCode. You clone it once. `make setup` installs the command, the public skills, and the `lesson` agent.
+harness-ctl is a skills template for sandboxed coding agents. It holds the agent, skills, and checks. You clone it once. `make setup` installs the command, the skills, and the `lesson` agent.
 
 The model is not in this repo. A harness is everything around the model: files, skills, checks, and the command that runs them.
 
@@ -45,7 +45,6 @@ A skill bundle is not copied by this repo. Lola installs a git checkout that has
 
 - Application source. Keep each application in its own repository.
 - Project templates. Use the host that already creates a repository from a template.
-- Private skills. They stay in `.opencode/skills/private/`. Git ignores that folder.
 - A process sandbox. `duck` mode is the current limit. A kernel sandbox is later work.
 - An observability service. That work stays in its own project.
 - An image registry. Store images only if a later step must publish them.
@@ -76,7 +75,7 @@ Read `.harness-mode` at the start of a turn. The file is local. Git ignores `.ha
 
 Set the mode with the command or with `harness-ctl guard mode duck`. The command files in `.opencode/commands/` call that guard before the task.
 
-`duck` also asks before an edit in the agent frontmatter. That ask is a prompt limit, not a kernel limit. Do not describe it as a sandbox.
+`duck` asks before an edit in the agent frontmatter. That ask is a prompt limit.
 
 `scaffold` stops at the first failed check. It keeps one pull request under 500 changed lines. Split the work when the diff grows past that budget.
 
@@ -95,11 +94,7 @@ Public skills have one owner each.
 
 Other skills link to the owner. They do not copy the rule.
 
-Private skills use the same file shape. OpenCode reads them. They take precedence on the same topic. A public commit does not quote a private skill.
-
-Create a private skill with `harness-ctl skills new <name> --private`. Do not move it into `skills/`.
-
-Lola copies public skills into `.opencode/skills/`. Private skills stay in `.opencode/skills/private/`. Read `docs/lola.md`.
+Lola copies the skills into `.opencode/skills/`. Read `docs/lola.md`.
 
 ## Bundles
 
@@ -126,9 +121,9 @@ Lint and eval are core behavior. They are not a separate product. Read `docs/lin
 
 ## Packaging
 
-Lola installs the public skills. harness-ctl does not import Lola.
+Lola installs the skills. harness-ctl does not import Lola.
 
-Use `make setup` on a fresh clone of this repo. Use `lola install` when another project needs the same public skills.
+Use `make setup` on a fresh clone of this repo. Use `lola install` when another project needs the same skills.
 
 Do not generate `lesson` with Lola. The OpenCode target in Lola sets a generated agent to subagent mode. `lesson` is a primary agent. The committed file keeps that mode.
 
@@ -136,7 +131,6 @@ Do not generate `lesson` with Lola. The OpenCode target in Lola sets a generated
 
 - Fail closed on a missing secret. Do not ship a fallback secret.
 - Do not commit `.env`, tokens, or private keys.
-- Do not commit `.opencode/skills/private/`.
 - Do not edit an applied migration in a project you work in.
 - Do not run a destructive or production command without an explicit approval.
 - Preserve the conventions of the project you are in.
