@@ -125,9 +125,18 @@ The first four Lola commands belong to this checkout. `make setup` runs them, an
 
 Public skills live in `skills/`. Git tracks them. The list is in `skills/README.md`.
 
-Private skills live in `.opencode/skills/private/`. Git ignores that folder, and OpenCode still reads it.
+Private skills live in `.opencode/skills/private/`. Git ignores that folder. OpenCode reads the folder during a session.
 
-Use a private skill for a local convention. Do not copy it into `skills/`.
+A private skill holds a convention for this machine. Do not copy it into `skills/`.
+
+### Add a private skill
+
+```bash
+make private
+harness-ctl skills new my-skill --private
+```
+
+`make private` creates the private folder when it is missing. `skills new` writes `SKILL.md` in that folder. Edit the new file. Keep the folder name equal to the `name` field.
 
 ## Docs
 
