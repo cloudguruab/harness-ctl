@@ -30,10 +30,15 @@ setup: $(BIN)/python
 	@if git rev-parse --git-dir >/dev/null 2>&1; then $(BIN)/pre-commit install; else echo "skip: not a git repo"; fi
 	@mkdir -p .opencode/skills/private
 	@$(CTL) install
+	@mkdir -p "$(HOME)/.local/bin"
+	@ln -sfn "$(CURDIR)/.venv/bin/harness-ctl" "$(HOME)/.local/bin/harness-ctl"
+	@ln -sfn "$(CURDIR)/.venv/bin/harness" "$(HOME)/.local/bin/harness"
 	@echo ""
 	@echo "Ready. Run: opencode"
 	@echo "  /duck      guided, read-only"
 	@echo "  /scaffold  build and verify"
+	@echo ""
+	@echo "harness-ctl is linked at $(HOME)/.local/bin/harness-ctl"
 
 install: $(BIN)/python
 	$(CTL) install

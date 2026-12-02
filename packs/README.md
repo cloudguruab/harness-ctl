@@ -8,6 +8,6 @@ packs/<name>/
   skills/<skill>/SKILL.md
 ```
 
-Register a bundle that already lives in another git checkout with `harness-ctl packs add`. Do not copy an application into this folder.
+Register an external git checkout with `harness-ctl packs add`. `add` writes `plugin.json` when the file is missing. `add` copies its skills into `.opencode/skills/`. Do not copy an application into this folder.
 
 The core does not import pack code.

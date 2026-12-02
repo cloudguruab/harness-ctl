@@ -90,7 +90,7 @@ for the same topic. Never quote a private skill in a public commit.
 
 - `harness-ctl lint --profile all` checks prose.
 - `harness-ctl lint --profile ste` checks Simplified Technical English.
-- `harness-ctl packs add PATH` registers a skill-bundle git checkout.
+- `harness-ctl packs add PATH` registers a skill bundle. It writes `plugin.json` when that file is missing, then copies skills into `.opencode/skills/`.
 - `harness-ctl guard size` checks the PR budget.
 - `harness-ctl guard files --max 500` checks file size.
 - `harness-ctl skills validate` checks every skill.

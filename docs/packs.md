@@ -25,9 +25,11 @@ harness-ctl install
 
 `add` stores a name and an absolute path in `.harness/packs.json`. Git ignores that file. It does not copy the bundle into this repo.
 
-A committed bundle can also live at `packs/<name>/` in this repo. `packs list` shows it as `local`. Do not register that name again.
+When the checkout has skills and no `plugin.json`, `add` writes `plugin.json` in that checkout. The `name` is `--name`, or the directory name. `add` does not replace an existing `plugin.json`.
 
-`install` copies pack skills into `.opencode/skills/`. A core skill with the same name wins.
+`add` then copies pack skills into `.opencode/skills/`. Run `install` again after a skill changes. A core skill with the same name wins. `install` leaves `private/` in place. It removes a generated skill that is no longer in `skills/` or in a pack.
+
+A committed bundle can also live at `packs/<name>/` in this repo. `packs list` shows it as `local`. Do not register that name again.
 
 ## Remove
 
@@ -35,4 +37,4 @@ A committed bundle can also live at `packs/<name>/` in this repo. `packs list` s
 harness-ctl packs remove my-pack
 ```
 
-That removes a registered path only. Delete a local `packs/<name>/` folder to remove a committed bundle.
+That removes a registered path only. It refreshes `.opencode/skills/` so those skills leave the generated folder. Delete a local `packs/<name>/` folder to remove a committed bundle. Run `install` after that delete.

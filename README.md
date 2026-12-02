@@ -13,6 +13,8 @@ make setup
 opencode
 ```
 
+`make setup` links `harness-ctl` into `~/.local/bin`. Open a new terminal if that directory was not already on your `PATH`.
+
 ## Modes
 
 Use a command to set the mode. The same modes work inside the `lesson` agent.
@@ -53,7 +55,7 @@ harness-ctl skills list                 # list public and private skills
 
 ## Packs
 
-A pack is a skill bundle in a git checkout. `harness-ctl install` copies its skills into OpenCode.
+A pack is a skill bundle in a git checkout. `packs add` writes `plugin.json` when that file is missing, then copies the bundle skills into `.opencode/skills/`.
 
 ```bash
 harness-ctl packs add /path/to/skill-bundle

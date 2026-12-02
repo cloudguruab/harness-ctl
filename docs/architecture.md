@@ -97,7 +97,7 @@ Private skills use the same file shape. OpenCode reads them. They take precedenc
 
 Create a private skill with `harness-ctl skills new <name> --private`. Do not move it into `skills/`.
 
-`harness-ctl install` copies public skills, then pack skills, into `.opencode/skills/`. A core skill name wins. It leaves `private/` in place.
+`harness-ctl install` copies public skills, then pack skills, into `.opencode/skills/`. A core skill name wins. It leaves `private/` in place. It removes a generated skill that is no longer in `skills/` or in a pack.
 
 ## Packs
 
@@ -110,7 +110,7 @@ harness-ctl packs validate
 harness-ctl install
 ```
 
-`add` stores a name and an absolute path in `.harness/packs.json`. Git ignores that file. It does not copy the bundle into this repo.
+`add` stores a name and an absolute path in `.harness/packs.json`. Git ignores that file. It does not copy the bundle into this repo. When `plugin.json` is missing, `add` writes it in that checkout. `add` then copies the pack skills into `.opencode/skills/`.
 
 A committed bundle can live at `packs/<name>/`. `packs list` marks it `local`. The core does not import pack code.
 

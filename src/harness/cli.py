@@ -207,8 +207,18 @@ def cmd_skills_new(args: argparse.Namespace) -> int:
 
 
 def cmd_packs_add(args: argparse.Namespace) -> int:
-    pack = pack_catalog.add(repo_root(), Path(args.path), name=args.name)
+    root = repo_root()
+    target = Path(args.path).expanduser().resolve()
+    missing_manifest = not (target / "plugin.json").is_file()
+    pack = pack_catalog.add(root, target, name=args.name)
+    if missing_manifest:
+        print(f"wrote {pack.path / 'plugin.json'}")
     print(f"registered {pack.name} -> {pack.path}")
+    result = install(root)
+    print(f"installed {result.installed} skill(s) into {result.destination}")
+    if result.skipped:
+        print(f"skipped {result.skipped} entry(ies) without SKILL.md")
+    print("private skills were left untouched")
     return 0
 
 
@@ -223,10 +233,14 @@ def cmd_packs_list(args: argparse.Namespace) -> int:
 
 
 def cmd_packs_remove(args: argparse.Namespace) -> int:
-    if not pack_catalog.remove(repo_root(), args.name):
+    root = repo_root()
+    if not pack_catalog.remove(root, args.name):
         print(f"no pack named {args.name}")
         return 1
     print(f"removed {args.name}")
+    result = install(root)
+    print(f"installed {result.installed} skill(s) into {result.destination}")
+    print("private skills were left untouched")
     return 0
 
 

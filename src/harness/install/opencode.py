@@ -36,10 +36,19 @@ def _copy_skills(source: Path, destination: Path, protected: set[str]) -> tuple[
     return installed, skipped
 
 
+def _prune(destination: Path, keep: set[str]) -> None:
+    """Remove generated skill folders that no current source still provides."""
+    for item in destination.iterdir():
+        if not item.is_dir() or item.name in keep:
+            continue
+        shutil.rmtree(item)
+
+
 def install(root: Path) -> InstallResult:
     """Copy core skills, then pack skills, into `.opencode/skills/`.
 
-    Core skill names win. `private/` stays in place.
+    Core skill names win. `private/` stays in place. A generated skill folder
+    that is no longer in `skills/` or in a pack is removed.
     """
     from harness.catalog.packs import skill_roots
 
@@ -52,4 +61,5 @@ def install(root: Path) -> InstallResult:
         added, missed = _copy_skills(source, destination, protected)
         installed += added
         skipped += missed
+    _prune(destination, protected)
     return InstallResult(installed, skipped, destination)

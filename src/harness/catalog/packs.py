@@ -31,26 +31,48 @@ def registry_path(root: Path) -> Path:
     return root / REGISTRY
 
 
-def bundle_errors(path: Path) -> list[str]:
-    """Return problems when `path` is not a skill bundle."""
-    errors: list[str] = []
-    if not path.is_dir():
-        return [f"not a directory: {path}"]
+def _manifest_errors(path: Path) -> list[str]:
     manifest = path / "plugin.json"
     if not manifest.is_file():
-        errors.append(f"{path}: missing plugin.json")
-    else:
-        try:
-            data = json.loads(manifest.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as exc:
-            errors.append(f"{path}: invalid plugin.json: {exc}")
-        else:
-            if not isinstance(data, dict) or not data.get("name"):
-                errors.append(f"{path}: plugin.json needs a name")
+        return [f"{path}: missing plugin.json"]
+    try:
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"{path}: invalid plugin.json: {exc}"]
+    if not isinstance(data, dict) or not data.get("name"):
+        return [f"{path}: plugin.json needs a name"]
+    return []
+
+
+def _skill_errors(path: Path) -> list[str]:
     skills = path / "skills"
     if not skills.is_dir() or not any(skills.glob("*/SKILL.md")):
-        errors.append(f"{path}: needs skills/<name>/SKILL.md")
-    return errors
+        return [f"{path}: needs skills/<name>/SKILL.md"]
+    return []
+
+
+def bundle_errors(path: Path) -> list[str]:
+    """Return problems when `path` is not a skill bundle."""
+    if not path.is_dir():
+        return [f"not a directory: {path}"]
+    return _manifest_errors(path) + _skill_errors(path)
+
+
+def write_manifest(path: Path, name: str) -> bool:
+    """Write `plugin.json` when the checkout does not have one.
+
+    Return True when this call creates the file. An existing file stays as it is.
+    """
+    manifest = path / "plugin.json"
+    if manifest.exists():
+        return False
+    payload = {
+        "name": name,
+        "version": "0.1.0",
+        "description": f"Skill bundle {name}.",
+    }
+    manifest.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return True
 
 
 def is_git_checkout(path: Path) -> bool:
@@ -91,18 +113,30 @@ def load(root: Path) -> list[Pack]:
 
 
 def add(root: Path, project: Path, name: str | None = None) -> Pack:
-    """Register an external skill-bundle checkout."""
+    """Register an external skill-bundle checkout.
+
+    Write `plugin.json` in that checkout when the file is missing.
+    Do not replace an existing manifest.
+    """
     target = project.expanduser().resolve()
-    errors = bundle_errors(target)
-    if errors:
-        raise PackError(errors[0])
+    if not target.is_dir():
+        raise PackError(f"not a directory: {target}")
     if not is_git_checkout(target):
         raise PackError(f"not a git checkout: {target}")
+    skill_problems = _skill_errors(target)
+    if skill_problems:
+        raise PackError(skill_problems[0])
     pack_name = name or target.name
     if not pack_name or "/" in pack_name:
         raise PackError("pack name must be a single path segment")
     if any(pack.name == pack_name for pack in discover_local(root)):
         raise PackError(f"local pack already uses the name {pack_name}")
+    if (target / "plugin.json").exists():
+        manifest_problems = _manifest_errors(target)
+        if manifest_problems:
+            raise PackError(manifest_problems[0])
+    else:
+        write_manifest(target, pack_name)
     registry.upsert(registry_path(root), KEY, pack_name, target)
     return Pack(name=pack_name, path=target, source="registered")
 
