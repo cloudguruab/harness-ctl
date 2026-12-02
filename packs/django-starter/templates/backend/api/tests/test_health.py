@@ -19,4 +19,5 @@ def test_health_endpoint(client):
 def test_local_auth_client():
     token = get_auth_client().call_api("refresh")
     assert token.access == "local-refresh"
+    assert token.refresh == "local-refresh"
     assert isinstance(get_auth_client(), LocalAuthClient)

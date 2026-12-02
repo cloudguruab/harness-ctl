@@ -90,7 +90,7 @@ for the same topic. Never quote a private skill in a public commit.
 
 - `harness lint --profile all` checks prose.
 - `harness lint --profile ste` checks Simplified Technical English.
-- `harness scaffold django --name NAME --path PATH` creates a backend.
+- `make new-django NAME=NAME` copies the Django backend template.
 - `harness guard size` checks the PR budget.
 - `harness guard files --max 500` checks file size.
 - `harness skills validate` checks every skill.

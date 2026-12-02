@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass
-from pathlib import Path
 
 SEVERITIES = ("error", "warning")
 
@@ -41,7 +40,7 @@ def render_json(findings: list[Finding]) -> str:
 
 
 def count_by_severity(findings: list[Finding]) -> dict[str, int]:
-    counts = {severity: 0 for severity in SEVERITIES}
+    counts = dict.fromkeys(SEVERITIES, 0)
     for finding in findings:
         counts[finding.severity] = counts.get(finding.severity, 0) + 1
     return counts
@@ -49,10 +48,7 @@ def count_by_severity(findings: list[Finding]) -> dict[str, int]:
 
 def summarize(findings: list[Finding], paths: int) -> str:
     counts = count_by_severity(findings)
-    return (
-        f"{paths} file(s), {counts['error']} error(s), "
-        f"{counts['warning']} warning(s)"
-    )
+    return f"{paths} file(s), {counts['error']} error(s), {counts['warning']} warning(s)"
 
 
 def has_blocking(findings: list[Finding], strict: bool) -> bool:

@@ -6,7 +6,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-NAME = "harness"
+REQUIRED_FIELDS = ("name", "version", "description", "license")
 
 
 @dataclass(frozen=True)
@@ -45,11 +45,9 @@ def validate(root: Path) -> list[str]:
         except json.JSONDecodeError as exc:
             errors.append(f"{path}: invalid JSON: {exc}")
             continue
-        for field in ("name", "version", "description", "license"):
+        for field in REQUIRED_FIELDS:
             if not data.get(field):
                 errors.append(f"{path}: missing {field}")
-        if data.get("name") and not str(data["name"]).startswith(NAME):
-            # A pack may use its own name. The check is only that it is a string.
-            if not isinstance(data["name"], str):
-                errors.append(f"{path}: name must be a string")
+        if "name" in data and not isinstance(data["name"], str):
+            errors.append(f"{path}: name must be a string")
     return errors

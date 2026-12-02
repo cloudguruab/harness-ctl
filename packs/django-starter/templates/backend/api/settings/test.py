@@ -16,5 +16,9 @@ DATABASES = {
 }
 
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
-EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
-AUTH_CLIENT_CLASS = "$package.clients.auth.local.LocalAuthClient"
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.locmem.EmailBackend",
+    },
+}
+AUTH_CLIENT_CLASS = "api.clients.auth.local.LocalAuthClient"

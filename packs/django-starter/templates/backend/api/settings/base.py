@@ -13,9 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
 DEBUG = os.environ.get("DJANGO_DEBUG", "0").strip().lower() in {"1", "true", "yes", "on"}
 ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",")
-    if host.strip()
+    host.strip() for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",") if host.strip()
 ]
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
@@ -30,8 +28,8 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "rest_framework.authtoken",
-    "$package.core",
-    "$package.db",
+    "api.core",
+    "api.db",
 ]
 
 MIDDLEWARE = [
@@ -44,9 +42,9 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = "$package.urls"
-WSGI_APPLICATION = "$package.wsgi.application"
-ASGI_APPLICATION = "$package.asgi.application"
+ROOT_URLCONF = "api.urls"
+WSGI_APPLICATION = "api.wsgi.application"
+ASGI_APPLICATION = "api.asgi.application"
 
 TEMPLATES = [
     {
@@ -110,6 +108,12 @@ if DEBUG:
         "rest_framework.renderers.BrowsableAPIRenderer"
     )
 
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.console.EmailBackend",
+    },
+}
+
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
 USE_I18N = True
@@ -125,7 +129,7 @@ X_FRAME_OPTIONS = "DENY"
 
 AUTH_CLIENT_CLASS = os.environ.get(
     "AUTH_CLIENT_CLASS",
-    "$package.clients.auth.local.LocalAuthClient",
+    "api.clients.auth.local.LocalAuthClient",
 )
 
 LOGGING = {

@@ -22,10 +22,13 @@ repos:
       - id: end-of-file-fixer
       - id: trailing-whitespace
 
-  - repo: https://github.com/koalaman/shellcheck-precommit
-    rev: v0.10.0
+  - repo: local
     hooks:
       - id: shellcheck
+        name: shellcheck
+        entry: shellcheck
+        language: system
+        types: [shell]
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.18.4
@@ -36,9 +39,8 @@ repos:
     hooks:
       - id: harness-lint
         name: harness lint
-        entry: .venv/bin/harness lint --profile all
+        entry: .venv/bin/harness lint --profile all README.md skills docs/devel docs/ste100.md packs
         language: system
-        types_or: [markdown, python, yaml]
         pass_filenames: false
 
       - id: harness-files

@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from harness import __version__, const
+from harness import __version__
 from harness.catalog import packs as pack_catalog
 from harness.catalog import skills as skill_catalog
 from harness.config import Settings
@@ -17,7 +17,6 @@ from harness.guard import mode, size
 from harness.install.opencode import install
 from harness.lint import engine, findings, profiles
 from harness.log import configure
-from harness.scaffold import django
 from harness.text import iter_markdown
 
 
@@ -32,7 +31,7 @@ def repo_root() -> Path:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="harness",
-        description="Skills, packs, lint, eval, scaffold, and guard for OpenCode.",
+        description="Skills, packs, lint, eval, and guard for OpenCode.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -48,15 +47,6 @@ def build_parser() -> argparse.ArgumentParser:
     eval_parser = sub.add_parser("eval", help="score and rank model output")
     eval_parser.add_argument("--input", required=True, help="JSON list of {text, scores}")
     eval_parser.set_defaults(func=cmd_eval)
-
-    scaffold = sub.add_parser("scaffold", help="generate a project")
-    scaffold_sub = scaffold.add_subparsers(dest="target", required=True)
-    django_parser = scaffold_sub.add_parser("django", help="generate a Django backend")
-    django_parser.add_argument("--name", required=True)
-    django_parser.add_argument("--path", default=".")
-    django_parser.add_argument("--package", default="api")
-    django_parser.add_argument("--force", action="store_true")
-    django_parser.set_defaults(func=cmd_scaffold)
 
     guard = sub.add_parser("guard", help="enforce size and mode limits")
     guard_sub = guard.add_subparsers(dest="guard", required=True)
@@ -134,24 +124,6 @@ def cmd_eval(args: argparse.Namespace) -> int:
 
     result = rubric.run(args.input)
     print(json.dumps(result, indent=2))
-    return 0
-
-
-def cmd_scaffold(args: argparse.Namespace) -> int:
-    written = django.scaffold(
-        name=args.name,
-        path=Path(args.path),
-        package=args.package,
-        force=args.force,
-    )
-    print(f"Created {len(written)} files in {Path(args.path).resolve() / 'backend'}")
-    print("")
-    print("Next:")
-    print(f"  cd {args.path}/backend")
-    print("  cp .env.example .env")
-    print("  make install")
-    print("  make migrate")
-    print("  make run")
     return 0
 
 

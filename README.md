@@ -1,4 +1,5 @@
-# harness
+# harness-ctl hello, world!
+[![python](https://img.shields.io/pypi/pyversions/3)](https://www.python.org/downloads/)
 
 A learning-oriented OpenCode harness. It gives a model skills, tools, guardrails, and a place to work.
 
@@ -29,7 +30,7 @@ The same two modes are available from the `lesson` agent without the commands.
 - **A private skill folder** for anything you do not want to publish.
 - **A linter** for Simplified Technical English (STE100) and AI-writing tells.
 - **A rubric evaluator** for scoring and ranking model output.
-- **A scaffolder** that generates a corrected Django backend.
+- **A Django backend template** you can copy with one command.
 - **Packs** that add optional capabilities without changing the core.
 
 ## Everyday commands
@@ -41,7 +42,7 @@ make setup                 # create .venv, install, configure OpenCode
 make check                 # lint, test, and validate skills
 make lint                  # harness lint --profile all
 make test                  # pytest
-make new-django NAME=myapp # generate ./myapp/backend
+make new-django NAME=myapp # copy the Django backend template to ./myapp/backend
 make skills                # list discovered skills
 make private               # show the private skill folder
 make act                   # run the CI workflow locally with act
@@ -52,7 +53,6 @@ Use the CLI directly when you want more control:
 ```bash
 harness lint --profile all README.md skills/
 harness lint --profile ste --changed
-harness scaffold django --name myapp --path ./myapp
 harness skills validate
 harness guard size --base origin/main
 harness eval --input scores.json
@@ -125,7 +125,7 @@ Two rule sets:
 
 Profiles: `ste`, `slop`, `all`. Errors fail the command. Warnings fail only with `--strict`.
 
-## Scaffold a Django backend
+## Start a Django backend
 
 ```bash
 make new-django NAME=myapp
@@ -136,7 +136,11 @@ make migrate
 make run
 ```
 
-The generated backend uses split settings, a non-root container, a custom user model, a client-adapter example, and a health endpoint. It is a corrected version of the `django-tmp/backend` layout, not a byte-for-byte copy.
+`make new-django` copies `packs/django-starter/templates/backend` into
+`./myapp/backend`. It does not render or rename anything. The copy uses split
+settings, a non-root container, a custom user model, a client-adapter example,
+and a health endpoint. It is a corrected version of the `django-tmp/backend`
+layout, not a byte-for-byte copy.
 
 ## Packs
 

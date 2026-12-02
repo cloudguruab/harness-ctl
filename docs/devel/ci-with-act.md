@@ -77,4 +77,4 @@ Run the real workflow once after a large CI change.
 
 CI is the harness's self-verification layer. It checks that the model's output
 runs, not just that it looks correct. `act` moves that check onto your machine
-so you can fail fast before you push.
+so you can catch a failure before you push.

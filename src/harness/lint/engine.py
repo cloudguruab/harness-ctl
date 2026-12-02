@@ -12,7 +12,15 @@ from pathlib import Path
 from typing import Any
 
 from harness.lint import findings as out
-from harness.text import is_heading, is_list_item, is_table, mask_noise, sentences, word_count, words
+from harness.text import (
+    is_heading,
+    is_list_item,
+    is_table,
+    mask_noise,
+    sentences,
+    word_count,
+    words,
+)
 
 PASSIVE = re.compile(
     r"\b(?:am|is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?\w+(?:ed|en)\b",
@@ -171,11 +179,17 @@ def _sentence_length(path: Path, lines: list[Line], rule: dict[str, Any]) -> lis
     return results
 
 
-def _paragraphs(lines: list[Line]) -> list[list[Line]]:
+def _paragraphs(lines: list[Line], kinds: set[str] | None = None) -> list[list[Line]]:
+    """Group consecutive prose lines. Lists stay out unless a caller asks for them.
+
+    A procedure list is not a paragraph. Counting its steps as sentences
+    flags every skill workflow.
+    """
+    wanted = kinds or {"prose"}
     groups: list[list[Line]] = []
     current: list[Line] = []
     for line in lines:
-        if line.kind in {"prose", "list"}:
+        if line.kind in wanted:
             current.append(line)
         elif current:
             groups.append(current)
@@ -185,9 +199,7 @@ def _paragraphs(lines: list[Line]) -> list[list[Line]]:
     return groups
 
 
-def _paragraph_sentences(
-    path: Path, lines: list[Line], rule: dict[str, Any]
-) -> list[out.Finding]:
+def _paragraph_sentences(path: Path, lines: list[Line], rule: dict[str, Any]) -> list[out.Finding]:
     maximum = int(rule.get("max", 6))
     results: list[out.Finding] = []
     for group in _paragraphs(lines):
@@ -209,10 +221,8 @@ def _passive(path: Path, lines: list[Line], rule: dict[str, Any]) -> list[out.Fi
     for line in lines:
         if line.kind not in {"prose", "list"}:
             continue
-        hits = 0
-        for match in PASSIVE.finditer(line.clean):
+        for hits, match in enumerate(PASSIVE.finditer(line.clean), start=1):
             _add(results, path, line, rule, match.start() + 1, rule["message"])
-            hits += 1
             if hits >= COLUMN_LIMIT:
                 break
     return results

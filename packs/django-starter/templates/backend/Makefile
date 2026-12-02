@@ -39,8 +39,8 @@ migrate-check:
 	$(PY) manage.py makemigrations --check --dry-run
 
 check: lint test migrate-check
-	DJANGO_SECRET_KEY=check-only DJANGO_ALLOWED_HOSTS=example.com \
-	$(PY) manage.py check --deploy --settings=$package.settings.production
+	DJANGO_SECRET_KEY=check-only-key-with-enough-length-and-variety-12345 DJANGO_ALLOWED_HOSTS=example.com \
+	$(PY) manage.py check --deploy --settings=api.settings.production
 
 docker:
 	docker compose up --build

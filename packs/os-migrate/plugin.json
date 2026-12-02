@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "os-migrate",
+  "version": "0.1.0",
+  "description": "Reference pack for os-migrate workflow skills. Not vendored.",
+  "author": {
+    "name": "Adrian Brown"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["migration", "openstack"]
+}

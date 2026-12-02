@@ -41,7 +41,7 @@ install: $(BIN)/python
 	$(HARNESS) install
 
 lint: $(BIN)/python
-	$(HARNESS) lint --profile all src skills packs docs README.md
+	$(HARNESS) lint --profile all README.md skills docs/devel docs/ste100.md packs
 
 format: $(BIN)/python
 	$(BIN)/ruff format src tests
@@ -63,9 +63,16 @@ private:
 	@echo "Create one with: $(HARNESS) skills new my-skill --private"
 	@find .opencode/skills/private -maxdepth 2 -name SKILL.md -print 2>/dev/null || true
 
-new-django: $(BIN)/python
+new-django:
 	@test -n "$(NAME)" || (echo "usage: make new-django NAME=myapp"; exit 1)
-	$(HARNESS) scaffold django --name $(NAME) --path ./$(NAME)
+	@test ! -e "$(NAME)" || (echo "already exists: $(NAME)"; exit 1)
+	@mkdir -p "$(NAME)"
+	@cp -R packs/django-starter/templates/backend "$(NAME)/backend"
+	@echo "Created $(NAME)/backend"
+	@echo "Next:"
+	@echo "  cd $(NAME)/backend"
+	@echo "  cp .env.example .env"
+	@echo "  make install"
 
 pack-devstack:
 	@bash packs/containerized-devstack/install.sh

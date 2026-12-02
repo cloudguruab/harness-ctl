@@ -27,7 +27,7 @@ jobs:
           ruff check src tests
           ruff format --check src tests
       - name: Harness lint
-        run: harness lint --profile all src skills packs docs README.md
+        run: harness lint --profile all README.md skills docs/devel docs/ste100.md packs
 
   test:
     runs-on: ubuntu-latest

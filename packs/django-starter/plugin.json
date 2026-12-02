@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "django-starter",
+  "version": "0.1.0",
+  "description": "A corrected Django backend template. Copy it with `make new-django`.",
+  "author": {
+    "name": "Adrian Brown"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["django", "template", "backend"]
+}

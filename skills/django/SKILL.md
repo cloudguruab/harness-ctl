@@ -136,6 +136,7 @@ Register the check in `AppConfig.ready`.
 - Block network access in the test settings.
 - Use `model_bakery` for model fixtures.
 - Use `responses` for HTTP fakes.
+- Use `MAILERS` with the locmem backend in tests. Do not set the deprecated `EMAIL_BACKEND`.
 - Use `freezegun` for time.
 - Use a GraphQL or API client fixture for request tests.
 - Test a worker task with the eager mode and with a real worker when the broker

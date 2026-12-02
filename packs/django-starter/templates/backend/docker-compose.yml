@@ -6,7 +6,7 @@ services:
     env_file:
       - .env
     environment:
-      DJANGO_SETTINGS_MODULE: $package.settings.local
+      DJANGO_SETTINGS_MODULE: api.settings.local
       POSTGRES_HOST: db
     depends_on:
       - db

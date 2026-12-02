@@ -48,7 +48,7 @@ def letter_grade(score: float) -> str:
 
 def parse_grade(value: str | int | float) -> float:
     """Accept a letter, a number, or a percentage string."""
-    if isinstance(value, (int, float)):
+    if isinstance(value, int | float):
         return float(value)
     text = str(value).strip().upper().rstrip("%")
     letters = {"A": 95.0, "B": 85.0, "C": 75.0, "D": 65.0, "F": 50.0}
@@ -91,7 +91,7 @@ def aggregate(items: list[dict[str, Any]]) -> dict[str, Any]:
     """Average scored items by dimension."""
     if not items:
         return {"count": 0, "scores": {}, "total": 0, "grade": "F"}
-    totals = {name: 0 for name in DIMENSIONS}
+    totals = dict.fromkeys(DIMENSIONS, 0)
     for item in items:
         scores = item["scores"]
         for name in DIMENSIONS:

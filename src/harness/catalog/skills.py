@@ -74,9 +74,7 @@ def validate(root: Path, include_private: bool = True) -> list[str]:
         if not skill.description:
             errors.append(f"{skill.path}: description is empty")
         elif skill.description in descriptions:
-            errors.append(
-                f"{skill.path}: description duplicates {descriptions[skill.description]}"
-            )
+            errors.append(f"{skill.path}: description duplicates {descriptions[skill.description]}")
         else:
             descriptions[skill.description] = skill.path
         if skill.name in names:

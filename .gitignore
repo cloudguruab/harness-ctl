@@ -16,6 +16,9 @@ htmlcov/
 # Private skills live here and never enter git.
 .opencode/skills/
 
+# Local CI state
+.act/
+
 # Secrets
 .env
 .env.*

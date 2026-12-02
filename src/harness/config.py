@@ -30,7 +30,7 @@ class Settings:
     store_class: str
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         return cls(
             profile=const.env("LINT_PROFILE", const.DEFAULT_PROFILE) or const.DEFAULT_PROFILE,
             max_file_lines=const.env_int("MAX_FILE_LINES", const.DEFAULT_MAX_FILE_LINES),
