@@ -19,14 +19,29 @@ def test_public_skills_are_discovered():
     assert len(public) == 11
 
 
-def test_private_skills_are_discovered():
+PRIVATE_NAMES = {
+    "design-ephemeral-environments",
+    "investigate-runner-sprawl",
+    "debug-cloud-networking",
+    "validate-vm-migrations",
+    "python-advanced",
+}
+
+
+def test_private_names_are_not_published():
+    public = {path.name for path in (ROOT / "skills").iterdir() if path.is_dir()}
+    assert public.isdisjoint(PRIVATE_NAMES)
+
+
+def test_local_private_folder_stays_untracked():
+    private_root = ROOT / ".opencode/skills/private"
+    if not private_root.exists():
+        return
     private = {skill.name for skill in skills.discover(ROOT) if skill.private}
-    assert {
-        "design-ephemeral-environments",
-        "investigate-runner-sprawl",
-        "debug-cloud-networking",
-        "validate-vm-migrations",
-    } <= private
+    present = {path.parent.name for path in private_root.glob("*/SKILL.md")}
+    assert present
+    assert present <= private
+    assert present.isdisjoint({skill.name for skill in skills.discover(ROOT) if not skill.private})
 
 
 def test_new_skill_creates_valid_file(tmp_path):

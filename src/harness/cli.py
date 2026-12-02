@@ -23,15 +23,15 @@ from harness.text import iter_markdown
 def repo_root() -> Path:
     """Find the harness checkout, preferring the current directory."""
     cwd = Path.cwd()
-    if (cwd / "skills").exists() or (cwd / "packs").exists():
+    if (cwd / "skills").exists() and (cwd / "pyproject.toml").exists():
         return cwd
     return Path(__file__).resolve().parents[2]
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="harness",
-        description="Skills, packs, lint, eval, and guard for OpenCode.",
+        prog="harness-ctl",
+        description="Control OpenCode from a local checkout. Register packs. Lint and eval.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -72,9 +72,19 @@ def build_parser() -> argparse.ArgumentParser:
     new_skill.add_argument("--private", action="store_true")
     new_skill.set_defaults(func=cmd_skills_new)
 
-    pack_parser = sub.add_parser("packs", help="validate packs")
+    pack_parser = sub.add_parser("packs", help="register projects you work in")
     pack_sub = pack_parser.add_subparsers(dest="action", required=True)
-    pack_sub.add_parser("validate").set_defaults(func=cmd_packs_validate)
+    add_pack = pack_sub.add_parser("add", help="register a project directory")
+    add_pack.add_argument("path")
+    add_pack.add_argument("--name")
+    add_pack.set_defaults(func=cmd_packs_add)
+    pack_sub.add_parser("list", help="list registered projects").set_defaults(func=cmd_packs_list)
+    remove_pack = pack_sub.add_parser("remove", help="remove a project from the registry")
+    remove_pack.add_argument("name")
+    remove_pack.set_defaults(func=cmd_packs_remove)
+    pack_sub.add_parser("validate", help="check that registered paths exist").set_defaults(
+        func=cmd_packs_validate
+    )
 
     install_parser = sub.add_parser("install", help="copy skills into .opencode/skills")
     install_parser.add_argument("--root", default=".")
@@ -103,7 +113,7 @@ def cmd_lint(args: argparse.Namespace) -> int:
     paths = _changed_paths() if args.changed else [Path(path) for path in args.paths]
     files = list(iter_markdown(paths))
     if not files:
-        print("harness lint: no Markdown files found")
+        print("harness-ctl lint: no Markdown files found")
         return 0
     results: list[findings.Finding] = []
     for path in files:
@@ -194,6 +204,30 @@ def cmd_skills_new(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_packs_add(args: argparse.Namespace) -> int:
+    pack = pack_catalog.add(repo_root(), Path(args.path), name=args.name)
+    print(f"registered {pack.name} -> {pack.path}")
+    return 0
+
+
+def cmd_packs_list(args: argparse.Namespace) -> int:
+    found = pack_catalog.load(repo_root())
+    if not found:
+        print("no packs registered")
+        return 0
+    for pack in found:
+        print(f"{pack.name:24} {pack.path}")
+    return 0
+
+
+def cmd_packs_remove(args: argparse.Namespace) -> int:
+    if not pack_catalog.remove(repo_root(), args.name):
+        print(f"no pack named {args.name}")
+        return 1
+    print(f"removed {args.name}")
+    return 0
+
+
 def cmd_packs_validate(args: argparse.Namespace) -> int:
     root = repo_root()
     errors = pack_catalog.validate(root)
@@ -201,7 +235,7 @@ def cmd_packs_validate(args: argparse.Namespace) -> int:
         for error in errors:
             print(error)
         return 1
-    print(f"validated {len(pack_catalog.discover(root))} pack(s)")
+    print(f"validated {len(pack_catalog.load(root))} pack(s)")
     return 0
 
 

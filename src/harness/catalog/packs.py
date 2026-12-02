@@ -1,4 +1,8 @@
-"""Pack discovery and manifest validation."""
+"""Local registry of projects you work in.
+
+A pack is a project directory outside this repo. The registry stores paths.
+It does not copy project files into harness-ctl.
+"""
 
 from __future__ import annotations
 
@@ -6,48 +10,67 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-REQUIRED_FIELDS = ("name", "version", "description", "license")
+from harness.errors import PackError
+
+REGISTRY = Path(".harness/packs.json")
 
 
 @dataclass(frozen=True)
 class Pack:
     name: str
-    version: str
     path: Path
-    description: str
 
 
-def discover(root: Path) -> list[Pack]:
+def registry_path(root: Path) -> Path:
+    return root / REGISTRY
+
+
+def load(root: Path) -> list[Pack]:
+    path = registry_path(root)
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
     packs: list[Pack] = []
-    base = root / "packs"
-    if not base.exists():
-        return packs
-    for path in sorted(base.iterdir()):
-        manifest = path / "plugin.json"
-        if path.is_dir() and manifest.exists():
-            data = json.loads(manifest.read_text(encoding="utf-8"))
-            packs.append(
-                Pack(
-                    name=str(data.get("name", path.name)),
-                    version=str(data.get("version", "0.0.0")),
-                    path=path,
-                    description=str(data.get("description", "")),
-                )
-            )
+    for item in data.get("packs", []):
+        packs.append(Pack(name=str(item["name"]), path=Path(item["path"])))
     return packs
 
 
+def _save(root: Path, packs: list[Pack]) -> None:
+    path = registry_path(root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"packs": [{"name": pack.name, "path": str(pack.path)} for pack in packs]}
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def add(root: Path, project: Path, name: str | None = None) -> Pack:
+    """Register a project directory. Reject a missing path."""
+    target = project.expanduser().resolve()
+    if not target.is_dir():
+        raise PackError(f"not a directory: {target}")
+    pack_name = name or target.name
+    if not pack_name or "/" in pack_name:
+        raise PackError("pack name must be a single path segment")
+    kept = [pack for pack in load(root) if pack.name != pack_name]
+    pack = Pack(name=pack_name, path=target)
+    kept.append(pack)
+    _save(root, kept)
+    return pack
+
+
+def remove(root: Path, name: str) -> bool:
+    packs = load(root)
+    kept = [pack for pack in packs if pack.name != name]
+    if len(kept) == len(packs):
+        return False
+    _save(root, kept)
+    return True
+
+
 def validate(root: Path) -> list[str]:
+    """Return a problem for each registered path that is not a directory."""
     errors: list[str] = []
-    for path in sorted((root / "packs").glob("*/plugin.json")):
-        try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as exc:
-            errors.append(f"{path}: invalid JSON: {exc}")
-            continue
-        for field in REQUIRED_FIELDS:
-            if not data.get(field):
-                errors.append(f"{path}: missing {field}")
-        if "name" in data and not isinstance(data["name"], str):
-            errors.append(f"{path}: name must be a string")
+    for pack in load(root):
+        if not pack.path.is_dir():
+            errors.append(f"{pack.name}: path is not a directory: {pack.path}")
     return errors

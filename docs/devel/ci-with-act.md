@@ -1,7 +1,7 @@
 # Run CI locally with act
 
-`act` runs GitHub Actions workflows on your machine. It uses Docker and reads
-`.github/workflows/`.
+`act` runs GitHub Actions workflows on your machine. It reads
+`.github/workflows/` and needs a container runtime.
 
 ## Install
 
@@ -17,7 +17,9 @@ Linux:
 curl -s https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash
 ```
 
-Docker must be running.
+Start Podman or another container runtime before you run `act`.
+You do not need Docker Desktop. `scripts/act.sh` uses the Podman socket
+when the `docker` command is absent.
 
 ## Run this repo's CI
 
@@ -41,7 +43,7 @@ act -l
 
 ## How `scripts/act.sh` works
 
-The script checks for `act` and Docker, then runs the workflow. It passes a
+The script checks for `act` and a container runtime, then runs the workflow. It passes a
 local event file and a small secret file:
 
 ```text
@@ -56,11 +58,11 @@ It never writes real secrets.
 
 | Problem | Fix |
 |---|---|
-| `act` cannot find Docker | Start Docker Desktop or the daemon. |
+| `act` cannot find a runtime | Start Podman, or start the container daemon. |
 | `actions/setup-python` is slow | Pull the image once: `act pull_request -j lint --pull`. |
 | A job needs secrets | Add them to `.act/secrets` as `NAME=value`. Keep the file out of git. |
 | The runner is the wrong architecture | Add `--container-architecture linux/amd64` on Apple Silicon. |
-| The PR-size job fails locally | `act` has no base branch. Run `harness guard size` directly, or pass `--eventpath .act/event.json`. |
+| The PR-size job fails locally | `act` has no base branch. Run `harness-ctl guard size` directly, or pass `--eventpath .act/event.json`. |
 
 ## What `act` does not prove
 

@@ -39,19 +39,19 @@ repos:
     hooks:
       - id: harness-lint
         name: harness lint
-        entry: .venv/bin/harness lint --profile all README.md skills docs/devel docs/ste100.md packs
+        entry: .venv/bin/harness-ctl lint --profile all README.md skills docs
         language: system
         pass_filenames: false
 
       - id: harness-files
         name: harness file size
-        entry: .venv/bin/harness guard files --max 500
+        entry: .venv/bin/harness-ctl guard files --max 500
         language: system
         pass_filenames: false
 
       - id: harness-pr-size
         name: harness PR size
-        entry: .venv/bin/harness guard size --max 500
+        entry: .venv/bin/harness-ctl guard size --max 500
         language: system
         pass_filenames: false
         stages: [pre-push]

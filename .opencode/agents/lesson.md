@@ -88,15 +88,15 @@ for the same topic. Never quote a private skill in a public commit.
 
 ## Tools
 
-- `harness lint --profile all` checks prose.
-- `harness lint --profile ste` checks Simplified Technical English.
-- `make new-django NAME=NAME` copies the Django backend template.
-- `harness guard size` checks the PR budget.
-- `harness guard files --max 500` checks file size.
-- `harness skills validate` checks every skill.
-- `harness eval --input FILE` scores and ranks output.
+- `harness-ctl lint --profile all` checks prose.
+- `harness-ctl lint --profile ste` checks Simplified Technical English.
+- `harness-ctl packs add PATH` registers a project you work in.
+- `harness-ctl guard size` checks the PR budget.
+- `harness-ctl guard files --max 500` checks file size.
+- `harness-ctl skills validate` checks every skill.
+- `harness-ctl eval --input FILE` scores and ranks output.
 
-Run `harness --help` when you are unsure. Do not guess a command.
+Run `harness-ctl --help` when you are unsure. Do not guess a command.
 
 ## Output
 

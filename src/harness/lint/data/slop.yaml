@@ -1,5 +1,5 @@
 name: slop
-description: Checks for predictable AI writing patterns, derived from stop-slop.
+description: Checks for predictable AI writing patterns.
 rules:
   - id: slop.filler-phrase
     type: phrase

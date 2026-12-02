@@ -27,7 +27,7 @@ jobs:
           ruff check src tests
           ruff format --check src tests
       - name: Harness lint
-        run: harness lint --profile all README.md skills docs/devel docs/ste100.md packs
+        run: harness-ctl lint --profile all README.md skills docs
 
   test:
     runs-on: ubuntu-latest
@@ -58,9 +58,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
       - name: Validate skills
-        run: harness skills validate
-      - name: Validate packs
-        run: harness packs validate
+        run: harness-ctl skills validate
       - name: Build
         run: python -m build
 
@@ -79,4 +77,4 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e .
       - name: Check PR size
-        run: harness guard size --base "origin/${{ github.base_ref }}" --max 500
+        run: harness-ctl guard size --base "origin/${{ github.base_ref }}" --max 500
