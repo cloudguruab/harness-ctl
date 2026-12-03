@@ -16,7 +16,7 @@ def test_repo_skills_are_valid():
 
 def test_skills_are_discovered():
     found = skills.discover(ROOT)
-    assert len(found) == 11
+    assert len(found) == 12
 
 
 def test_new_skill_creates_valid_file(tmp_path):

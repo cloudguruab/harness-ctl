@@ -15,3 +15,4 @@ These skills ship with harness-ctl. Git tracks this folder.
 | `troubleshoot-kubernetes-deployments` | Diagnose a workload failure |
 | `debug-queues-and-consumers` | Trace a queue or consumer |
 | `investigate-performance-bottlenecks` | Diagnose latency or throughput |
+| `provision-kubevirt-vm` | Deploy a KubeVirt VM from an uploaded image |
