@@ -161,6 +161,28 @@ lola install harness-ctl -a opencode -s user --post-install scripts/install-agen
 
 The checkout command is `lola install harness-ctl -a opencode -f . --post-install scripts/install-agent.sh`. Use `-f` to overwrite. The final `.` is the directory of this project. `--post-install` copies the primary agent.
 
+### Remove
+
+`lola uninstall` deletes the skills, the slash commands, and the instructions it recorded. The agent file stays. The next install copies the current agent over that file.
+
+Run this in the project you want to clear:
+
+```bash
+lola uninstall harness-ctl -a opencode -f .
+rm -f .opencode/agents/harness-ctl.md
+```
+
+Pass a project path to remove one install. Omit the path to remove every recorded install.
+
+Write the current module again with:
+
+```bash
+lola mod update harness-ctl
+lola install harness-ctl -a opencode -f . --post-install scripts/install-agent.sh
+```
+
+`lola mod rm harness-ctl -f` deletes the registered copy. It leaves this git checkout in place. Register the module again before the next install.
+
 ## Skills
 
 Skills live in `skills/`. Git tracks them. The list is in `skills/README.md`.
