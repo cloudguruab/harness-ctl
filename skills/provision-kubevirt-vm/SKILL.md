@@ -18,6 +18,8 @@ description: "Deploy a KubeVirt VM from an uploaded cloud image with virtctl and
 - Namespace quota and egress rules for the image host and package mirrors.
 - SSH public key for the guest.
 
+Check the namespace `LimitRange` before you size the VM. The pod request must fit the limit.
+
 ## Workflow
 
 1. Confirm the cluster context and namespace. Run `oc whoami` and `oc project`. Read the quota before you upload.
@@ -96,6 +98,10 @@ Snapshot clone needs a working `VolumeSnapshotClass` and CSI snapshot support. A
 CDI creates a temporary `prime` PVC for the upload. That PVC needs the same size as the target PVC. The upload needs free quota for both. Read the quota before you start. A namespace with little free space fails late, after the transfer begins.
 
 Use `--insecure` only when the endpoint has a self-signed certificate.
+
+## Egress
+
+Add egress rules for the image host, the package mirrors, and the container registry. A build that uses a container base image needs the registry endpoints, not only the image URL. Test the download from inside the guest before you start the build.
 
 ## Failure guide
 
