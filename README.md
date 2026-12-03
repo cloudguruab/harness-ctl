@@ -1,10 +1,10 @@
 
 <img width="1435" height="251" alt="Screenshot 2026-12-02 at 6 50 08 PM" src="https://github.com/user-attachments/assets/f6ccc161-2b79-4b50-b4f8-17c558120922" />
 
-# harness-ctl
-harness-ctl is a skills template for sandboxed coding agents. It holds the agent, skills, and checks.
+
 
 ## Getting started
+harness-ctl is a skills template for sandboxed coding agents. It holds the agent, skills, and checks.
 
 Install Lola, clone this repo, and run setup.
 
@@ -51,9 +51,6 @@ The agent runs these stages in order.
 6. Record. State what changed, what passed, and what is still open.
 
 A build turn ends with `Changed`, `Checked`, `Open`, and `Next`.
-
-<img width="900" height="592" alt="Screenshot 2026-12-02 at 6 01 57 PM" src="https://github.com/user-attachments/assets/69649cf8-7690-4238-82e4-f4dfb2f2fd12" />
-
 
 ## Commands
 
@@ -117,6 +114,9 @@ make clean
 ```
 
 `/duck` is read-only. `/scaffold` edits and runs checks. Each command sets the mode with `harness-ctl guard mode` before the task.
+
+<img width="693" height="710" alt="image" src="https://github.com/user-attachments/assets/b050d3d1-b2d5-4cc7-bdc5-27c044b256aa" />
+
 
 ### Lola
 
