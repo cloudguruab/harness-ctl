@@ -115,6 +115,8 @@ make clean
 
 `/duck` is read-only. `/scaffold` edits and runs checks. Each command sets the mode with `harness-ctl guard mode` before the task.
 
+[see discovery notes on OpenCode usage in issue 3](https://github.com/cloudguruab/harness-ctl/issues/3)
+
 <img width="693" height="710" alt="image" src="https://github.com/user-attachments/assets/b050d3d1-b2d5-4cc7-bdc5-27c044b256aa" />
 
 
